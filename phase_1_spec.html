@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investor Home’s — Phase 1 Build Specification (MVP)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --surface-alt: #EFECE4;
+      --border: #D9D2C5;
+      --border-soft: #E8E3D9;
+      --ink: #17211F;
+      --ink-muted: #58635F;
+      --ink-faint: #84908B;
+      --primary: #144A52;      /* Deep Forest Teal */
+      --primary-ink: #FFFFFF;
+      --primary-soft: #E6F0F1;
+      --accent: #C05621;       /* Burnt Copper */
+      --accent-soft: #FBEDE6;
+      --success: #1D7A55;
+      --success-soft: #E6F4EE;
+      --warning: #B57315;
+      --warning-soft: #FDF3E1;
+      --danger: #B43737;
+      --danger-soft: #FCEAEA;
+      --code-bg: #F1EEE6;
+    }
+    [data-theme="dark"] {
+      --bg: #0D1211;
+      --surface: #141B19;
+      --surface-alt: #1A2320;
+      --border: #2B3633;
+      --border-soft: #202926;
+      --ink: #EFECE6;
+      --ink-muted: #98A5A0;
+      --ink-faint: #677570;
+      --primary: #44A8BC;
+      --primary-ink: #081214;
+      --primary-soft: #13282D;
+      --accent: #E28052;
+      --accent-soft: #2D1D16;
+      --success: #3DB887;
+      --success-soft: #132920;
+      --warning: #E6A844;
+      --warning-soft: #2B2112;
+      --danger: #E16B6B;
+      --danger-soft: #2E1717;
+      --code-bg: #1D2724;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .font-serif-display { font-family: 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; letter-spacing: -0.02em; }
+    .font-mono-spec { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .draft-grid {
+      background-image: linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+                        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    @keyframes flowDash { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+    .anim-line { stroke-dasharray: 7 5; animation: flowDash 1.15s linear infinite; }
+    .anim-line-slow { stroke-dasharray: 6 6; animation: flowDash 2.1s linear infinite; }
+    @page { size: A4; margin: 13mm 11mm; }
+    @media print {
+      html, body, [data-theme="dark"], [data-theme="light"] {
+        --bg: #FFFFFF !important; --surface: #FFFFFF !important; --surface-alt: #F5F4F1 !important;
+        --border: #D2CCC0 !important; --border-soft: #E5E1D8 !important;
+        --ink: #111816 !important; --ink-muted: #4A5451 !important;
+        --primary: #144A52 !important; --primary-ink: #FFFFFF !important; --primary-soft: #EBF2F3 !important;
+        --accent: #C05621 !important; --accent-soft: #FBF0EA !important;
+        --success: #1D7A55 !important; --success-soft: #EAF5F0 !important;
+        --warning: #9C6210 !important; --warning-soft: #FDF5E6 !important;
+        background: #FFF !important; color: #111 !important;
+        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+      .page-break { break-before: page; page-break-before: always; }
+      .card { break-inside: avoid; page-break-inside: avoid; }
+      .anim-line, .anim-line-slow { animation: none !important; stroke-dasharray: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="no-print sticky top-0 z-30 border-b backdrop-blur px-4 sm:px-8 py-3 flex items-center justify-between gap-3" style="background: color-mix(in srgb, var(--bg) 92%, transparent); border-color: var(--border);">
+    <div class="flex items-center gap-3 min-w-0">
+      <a href="investor_homes_detailed_spec.html" class="px-2.5 py-1 rounded-lg border text-xs font-medium shrink-0" style="border-color: var(--border); background: var(--surface); color: var(--ink);">← Full PRD</a>
+      <span class="text-xs font-mono-spec truncate" style="color: var(--ink-muted);">Investor Home’s · Phase 1 Build Spec (Locked)</span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="theme-btn" class="px-3 py-1.5 rounded-lg border text-xs font-medium" style="border-color: var(--border); background: var(--surface); color: var(--ink);">☾ Dark</button>
+      <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold" style="background: var(--primary); color: var(--primary-ink);">⬇ Download PDF</button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-6">
+
+    <!-- HERO -->
+    <section class="card rounded-2xl border p-6 sm:p-8 draft-grid space-y-4" style="background: var(--surface); border-color: var(--border);">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="px-3 py-1 rounded-full text-xs font-mono-spec uppercase font-semibold" style="background: var(--accent-soft); color: var(--accent);">Phase 1 MVP · Locked Decisions</span>
+        <span class="text-xs font-mono-spec" style="color: var(--ink-muted);">Web App + Agent App (Android + iOS) · ~8 Weeks</span>
+      </div>
+      <h1 class="font-serif-display text-3xl sm:text-5xl font-bold leading-tight">Investor Home’s<br/>Phase 1 Specification</h1>
+      <p class="text-sm sm:text-base leading-relaxed max-w-3xl" style="color: var(--ink-muted);">
+        Focused initial build delivering <strong>3 core pillars</strong> across Web + scoped Agent Mobile App (Android &amp; iOS): <strong>(1) Projects &amp; Inventory</strong> (Admin + Auto-Live Approved Builders), <strong>(2) Complete Auth &amp; 5-Role Registration</strong> (with manual ₹10,000 proof approval), and <strong>(3) Dual Agent Commissions</strong> (Joining L1–L6 + Sale L1–L10 via minimal Record Sale form).
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2 text-xs">
+        <div class="p-3 rounded-xl border" style="background: var(--bg); border-color: var(--border);"><div style="color: var(--ink-faint);">Platforms</div><div class="font-bold mt-0.5">Web + iOS/And</div></div>
+        <div class="p-3 rounded-xl border" style="background: var(--bg); border-color: var(--border);"><div style="color: var(--ink-faint);">₹10k Approval</div><div class="font-bold mt-0.5">Manual Proof</div></div>
+        <div class="p-3 rounded-xl border" style="background: var(--bg); border-color: var(--border);"><div style="color: var(--ink-faint);">Fee GST Mode</div><div class="font-bold mt-0.5">Incl. 18% GST</div></div>
+        <div class="p-3 rounded-xl border" style="background: var(--bg); border-color: var(--border);"><div style="color: var(--ink-faint);">Builder Upload</div><div class="font-bold mt-0.5">Auto-Live</div></div>
+        <div class="p-3 rounded-xl border col-span-2 sm:col-span-1" style="background: var(--bg); border-color: var(--border);"><div style="color: var(--ink-faint);">Sale Trigger</div><div class="font-bold mt-0.5">Record Sale Form</div></div>
+      </div>
+    </section>
+
+    <!-- IN-SCOPE vs DEFERRED -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="card rounded-2xl border p-5 space-y-2.5" style="background: var(--surface); border-color: var(--border); border-top: 4px solid var(--success);">
+        <h2 class="font-serif-display text-xl font-bold">✓ In Scope (Phase 1 Build)</h2>
+        <ul class="text-xs space-y-1.5 leading-relaxed">
+          <li>• Multi-brand Auth, OTP/Password/2FA, RBAC &amp; Audit Trail</li>
+          <li>• Builder Signup → Admin Approval → <strong>Auto-Live</strong> Projects &amp; Inventory</li>
+          <li>• Plots / Flats / Villas CRUD + CSV Bulk Import + Brochure/Images</li>
+          <li>• Agent Signup via Referral Link + <strong>₹10,000 Proof Upload</strong> &amp; Admin Queue</li>
+          <li>• Sequential GST Joining Receipt (`₹8,474.58 + ₹1,525.42 = ₹10,000`)</li>
+          <li>• MLM Downline Tree (`L1→L10`) + Referral Link / QR Code</li>
+          <li>• Minimal <strong>Record Sale Form</strong> freezing upline snapshot</li>
+          <li>• <strong>Joining Bonus (L1–L6)</strong> + <strong>Sale Commission (L1–L10)</strong> + TDS + Clawback</li>
+          <li>• Scoped <strong>Agent Mobile App (Android + iOS)</strong> for above flows</li>
+        </ul>
+      </div>
+      <div class="card rounded-2xl border p-5 space-y-2.5" style="background: var(--surface); border-color: var(--border); border-top: 4px solid var(--warning);">
+        <h2 class="font-serif-display text-xl font-bold">→ Deferred to Phase 2+</h2>
+        <ul class="text-xs space-y-1.5 leading-relaxed" style="color: var(--ink-muted);">
+          <li>• Razorpay / Cashfree online Payment Gateway checkout</li>
+          <li>• Full EMI / CLP Installment Schedule &amp; Demand Letters</li>
+          <li>• Interactive SVG/CAD polygon plot map editor (tabular/grid in P1)</li>
+          <li>• Lead CRM, auto-assignment &amp; 99acres / MagicBricks / FB Ads</li>
+          <li>• WhatsApp Business API &amp; Exotel Cloud Calling</li>
+          <li>• Full Dynamic Franchise Plans UI (RBAC shell only in P1)</li>
+          <li>• Aadhaar e-Sign / e-Stamping &amp; Zoho Books / Tally Sync</li>
+          <li>• Complete 16-Report Analytics Suite</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PILLAR 1: PROJECTS & INVENTORY -->
+    <section class="card rounded-2xl border p-5 sm:p-6 space-y-4" style="background: var(--surface); border-color: var(--border);">
+      <div>
+        <div class="text-xs font-mono-spec uppercase" style="color: var(--accent);">Pillar 1 · Admin &amp; Approved Builders</div>
+        <h2 class="font-serif-display text-2xl font-bold mt-0.5">Projects &amp; Inventory Flow (Auto-Live on Builder Approval)</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <svg viewBox="0 0 920 118" class="w-full min-w-[700px] h-auto">
+          <defs><marker id="p1a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style="fill: var(--primary);"/></marker></defs>
+          <path d="M180 56L224 56" stroke-width="2" class="anim-line" style="stroke: var(--primary);" marker-end="url(#p1a)"/>
+          <path d="M404 56L448 56" stroke-width="2" class="anim-line" style="stroke: var(--primary);" marker-end="url(#p1a)"/>
+          <path d="M628 56L672 56" stroke-width="2" class="anim-line" style="stroke: var(--primary);" marker-end="url(#p1a)"/>
+          <rect x="10" y="24" width="170" height="64" rx="10" stroke-width="1.8" style="fill: var(--warning-soft); stroke: var(--warning);"/>
+          <text x="95" y="50" text-anchor="middle" font-size="12" font-weight="700" style="fill: var(--warning);">1. Builder Signup</text>
+          <text x="95" y="69" text-anchor="middle" font-size="12" style="fill: var(--ink-muted);">KYC + RERA Docs</text>
+          <rect x="226" y="24" width="178" height="64" rx="10" stroke-width="2" style="fill: var(--primary); stroke: var(--primary);"/>
+          <text x="315" y="50" text-anchor="middle" font-size="12" font-weight="700" style="fill: var(--primary-ink);">2. Admin Approves</text>
+          <text x="315" y="69" text-anchor="middle" font-size="12" style="fill: var(--primary-ink); opacity:0.9;">One-Time Account Gate</text>
+          <rect x="450" y="24" width="178" height="64" rx="10" stroke-width="1.8" style="fill: var(--accent-soft); stroke: var(--accent);"/>
+          <text x="539" y="50" text-anchor="middle" font-size="12" font-weight="700" style="fill: var(--accent);">3. Upload Units</text>
+          <text x="539" y="69" text-anchor="middle" font-size="12" style="fill: var(--ink-muted);">Plots / Flats / Villas + CSV</text>
+          <rect x="674" y="24" width="232" height="64" rx="10" stroke-width="2" style="fill: var(--success-soft); stroke: var(--success);"/>
+          <text x="790" y="50" text-anchor="middle" font-size="12" font-weight="700" style="fill: var(--success);">4. LIVE Immediately</text>
+          <text x="790" y="69" text-anchor="middle" font-size="12" style="fill: var(--ink-muted);">Admin can Pause / Archive</text>
+        </svg>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="p-3 rounded-xl border" style="background: var(--bg); border-color: var(--border);"><strong>Plots</strong><div class="mt-1" style="color: var(--ink-muted);">Plot #, dimensions, sq.yd, rate/sq.yd, facing, road width, corner PLC.</div></div>
+        <div class="p-3 rounded-xl border" style="background: var(--bg); border-color: var(--border);"><strong>Flats</strong><div class="mt-1" style="color: var(--ink-muted);">Tower, floor, unit #, BHK, carpet/super area, floor rise, parking.</div></div>
+        <div class="p-3 rounded-xl border" style="background: var(--bg); border-color: var(--border);"><strong>Villas</strong><div class="mt-1" style="color: var(--ink-muted);">Villa #, plot + built-up area, floors, bedrooms, PLC &amp; rate card.</div></div>
+      </div>
+    </section>
+
+    <!-- PILLAR 2: AUTH & 5-ROLE REGISTRATION -->
+    <section class="page-break card rounded-2xl border p-5 sm:p-6 space-y-4" style="background: var(--surface); border-color: var(--border);">
+      <div>
+        <div class="text-xs font-mono-spec uppercase" style="color: var(--accent);">Pillar 2 · Auth &amp; 5-Role Registration</div>
+        <h2 class="font-serif-display text-2xl font-bold mt-0.5">Complete Registration Matrix &amp; Manual ₹10,000 Fee Gate</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[660px] text-xs border-collapse">
+          <thead><tr class="border-b text-left font-mono-spec uppercase" style="background: var(--surface-alt); border-color: var(--border); color: var(--ink-muted);">
+            <th class="p-2.5">Role</th><th class="p-2.5">Registration Path</th><th class="p-2.5">Initial Status</th><th class="p-2.5">Activation Gate</th><th class="p-2.5">P1 Platform</th>
+          </tr></thead>
+          <tbody class="divide-y" style="border-color: var(--border-soft);">
+            <tr><td class="p-2.5 font-bold">Admin</td><td class="p-2.5">Seeded / invited by Super Admin</td><td class="p-2.5 font-mono-spec">ACTIVE</td><td class="p-2.5">Immediate (+ 2FA)</td><td class="p-2.5">Web Panel</td></tr>
+            <tr><td class="p-2.5 font-bold">Builder</td><td class="p-2.5">Self-signup + RERA/GST/PAN KYC</td><td class="p-2.5 font-mono-spec">PENDING_APPROVAL</td><td class="p-2.5">Admin approves account</td><td class="p-2.5">Web Portal</td></tr>
+            <tr><td class="p-2.5 font-bold">Agent</td><td class="p-2.5">Referral Link + KYC + <strong>₹10k proof</strong></td><td class="p-2.5 font-mono-spec">PENDING_VERIFICATION</td><td class="p-2.5"><strong>Admin approves proof</strong></td><td class="p-2.5">Web + iOS/And</td></tr>
+            <tr><td class="p-2.5 font-bold">Customer</td><td class="p-2.5">Self-signup via Mobile OTP</td><td class="p-2.5 font-mono-spec">ACTIVE</td><td class="p-2.5">OTP Verified</td><td class="p-2.5">Web Catalog</td></tr>
+            <tr><td class="p-2.5 font-bold">Franchise</td><td class="p-2.5">Admin-created only (no buy/sell)</td><td class="p-2.5 font-mono-spec">ACTIVE</td><td class="p-2.5">HTTP 403 buy/sell lock</td><td class="p-2.5">Web Shell</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="p-4 rounded-xl border text-xs leading-relaxed" style="background: var(--primary-soft); border-color: var(--primary);">
+        <strong>Atomic Activation on Admin Fee Approval:</strong> Flips Agent to <code>ACTIVE</code> → locks <code>sponsor_id</code> → computes <code>tree_path</code> → unlocks unique <code>referral_code</code> &amp; QR → generates GST receipt (<strong>Base ₹8,474.58 + 18% GST ₹1,525.42 = ₹10,000.00</strong>) → posts <strong>L1–L6 Joining Bonus</strong>.
+      </div>
+    </section>
+
+    <!-- PILLAR 3: DUAL COMMISSIONS + LIVE CALCULATOR -->
+    <section class="card rounded-2xl border p-5 sm:p-6 space-y-4" style="background: var(--surface); border-color: var(--border);">
+      <div>
+        <div class="text-xs font-mono-spec uppercase" style="color: var(--accent);">Pillar 3 · Dual Commission Engine (DB-Editable)</div>
+        <h2 class="font-serif-display text-2xl font-bold mt-0.5">Joining Bonus (L1–L6) &amp; Property Sale Commission (L1–L10)</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-xl border space-y-2.5" style="background: var(--bg); border-color: var(--border);">
+          <div class="flex justify-between items-center font-bold"><span>A. Joining Bonus (₹10,000 incl. GST)</span><span class="font-mono-spec" style="color: var(--accent);">Stops at L6</span></div>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 font-mono-spec text-center">
+            <div class="p-2 rounded border" style="background: var(--surface); border-color: var(--border);"><div style="color: var(--ink-faint);">L1</div><div class="font-bold">₹3,000</div></div>
+            <div class="p-2 rounded border" style="background: var(--surface); border-color: var(--border);"><div style="color: var(--ink-faint);">L2</div><div class="font-bold">₹2,000</div></div>
+            <div class="p-2 rounded border" style="background: var(--surface); border-color: var(--border);"><div style="color: var(--ink-faint);">L3</div><div class="font-bold">₹1,000</div></div>
+            <div class="p-2 rounded border" style="background: var(--surface); border-color: var(--border);"><div style="color: var(--ink-faint);">L4</div><div class="font-bold">₹800</div></div>
+            <div class="p-2 rounded border" style="background: var(--surface); border-color: var(--border);"><div style="color: var(--ink-faint);">L5</div><div class="font-bold">₹500</div></div>
+            <div class="p-2 rounded border" style="background: var(--surface); border-color: var(--border);"><div style="color: var(--ink-faint);">L6</div><div class="font-bold">₹200</div></div>
+          </div>
+          <div class="p-2.5 rounded-lg border space-y-1 font-mono-spec" style="background: var(--surface); border-color: var(--border-soft);">
+            <div class="flex justify-between"><span>Collected (incl. 18% GST)</span><strong>₹10,000.00</strong></div>
+            <div class="flex justify-between"><span>18% GST Liability</span><span>− ₹1,525.42</span></div>
+            <div class="flex justify-between"><span>Max Bonus Paid (L1–L6)</span><span>− ₹7,500.00</span></div>
+            <div class="flex justify-between border-t pt-1 font-bold" style="border-color: var(--border); color: var(--success);"><span>Net Company Margin</span><span>₹974.58</span></div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border space-y-2.5" style="background: var(--bg); border-color: var(--border);">
+          <div class="flex justify-between items-center font-bold"><span>B. Sale Commission (Live Simulator)</span><span class="font-mono-spec" style="color: var(--primary);">Stops at L10</span></div>
+          <div class="flex items-center gap-2">
+            <label style="color: var(--ink-muted);">Deal Value (₹):</label>
+            <input id="deal-val" type="number" step="50000" min="100000" value="1000000" class="w-36 px-2.5 py-1 rounded border font-mono-spec font-semibold" style="background: var(--surface); border-color: var(--border); color: var(--ink);" />
+          </div>
+          <div id="sale-grid" class="grid grid-cols-5 gap-1.5 font-mono-spec text-center"></div>
+          <div id="sale-sum" class="text-xs font-mono-spec" style="color: var(--ink-muted);"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPRINT PLAN + ACCEPTANCE CHECKLIST -->
+    <section class="page-break card rounded-2xl border p-5 sm:p-6 space-y-4" style="background: var(--surface); border-color: var(--border);">
+      <div>
+        <div class="text-xs font-mono-spec uppercase" style="color: var(--accent);">Execution Plan · ~8 Weeks</div>
+        <h2 class="font-serif-display text-2xl font-bold mt-0.5">4-Sprint Phase 1 Delivery &amp; QA Checklist</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl border" style="background: var(--bg); border-color: var(--border);"><div class="font-mono-spec font-bold" style="color: var(--primary);">Sprint 1 · W1–W2</div><div class="mt-1">DB schema, Auth/OTP/RBAC, Builder KYC approval, Agent signup + ₹10k proof upload</div></div>
+        <div class="p-3.5 rounded-xl border" style="background: var(--bg); border-color: var(--border);"><div class="font-mono-spec font-bold" style="color: var(--primary);">Sprint 2 · W3–W4</div><div class="mt-1">Plots/Flats/Villas CRUD, CSV import, Auto-live Builder publish, S3 vault, Customer catalog</div></div>
+        <div class="p-3.5 rounded-xl border" style="background: var(--bg); border-color: var(--border);"><div class="font-mono-spec font-bold" style="color: var(--primary);">Sprint 3 · W5–W6</div><div class="mt-1">Admin ₹10k Queue, GST Receipt, MLM Tree, Record Sale form, Dual Commissions &amp; Clawbacks</div></div>
+        <div class="p-3.5 rounded-xl border" style="background: var(--bg); border-color: var(--border);"><div class="font-mono-spec font-bold" style="color: var(--primary);">Sprint 4 · W7–W8</div><div class="mt-1">Agent Mobile App (Android + iOS scoped), QA math/security tests, Deploy &amp; Handover</div></div>
+      </div>
+
+      <div id="qa-list" class="space-y-1.5 pt-2"></div>
+    </section>
+
+    <footer class="text-center text-xs pb-6" style="color: var(--ink-muted);">
+      Investor Home’s · Phase 1 Build Spec · Aligned with <code>PHASE_1_SPEC.md</code> &amp; <code>PRD.md</code>
+    </footer>
+  </main>
+
+  <script>
+    const saleLevels = [
+      ['L1', 8], ['L2', 5], ['L3', 3], ['L4', 2], ['L5', 1],
+      ['L6', 0.5], ['L7', 0.25], ['L8', 0.25], ['L9', 0.25], ['L10', 0.25]
+    ];
+    const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+    function calcSale() {
+      const val = Math.max(0, Number(document.getElementById('deal-val').value) || 0);
+      let tot = 0;
+      document.getElementById('sale-grid').innerHTML = saleLevels.map(([l, p]) => {
+        const rs = (val * p) / 100; tot += rs;
+        return `<div class="p-1.5 rounded border" style="background: var(--surface); border-color: var(--border);"><div style="color: var(--ink-faint);">${l} · ${p}%</div><div class="font-bold">${fmt(rs)}</div></div>`;
+      }).join('');
+      document.getElementById('sale-sum').innerHTML = `Max Payout (20.5%): <strong style="color: var(--primary);">${fmt(tot)}</strong> · L11+: <strong>₹0</strong>`;
+    }
+    document.getElementById('deal-val').addEventListener('input', calcSale);
+    calcSale();
+
+    const qaItems = [
+      'Approved Builder uploads publish LIVE immediately; unapproved Builder returns HTTP 403.',
+      'Agent signup stays PENDING_VERIFICATION until Admin approves ₹10,000 proof.',
+      'GST Joining Receipt displays Base ₹8,474.58 + 18% GST ₹1,525.42 = ₹10,000.00.',
+      'Joining Bonus splits exact L1 ₹3,000 → L6 ₹200 (₹7,500 total; L7+ = ₹0).',
+      '₹10L Record Sale splits exact L1 ₹80k → L10 ₹2.5k (₹2,05,000 total; L11+ = ₹0).',
+      'Cancelled sale posts negative CLAWBACK entries and frees the unit safely.',
+      'Franchise JWT receives HTTP 403 on all buy/sell/lead/commission APIs.',
+      'Agent Android & iOS apps complete all 5 scoped Phase 1 flows end-to-end.'
+    ];
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('ih_p1_qa') || '{}'); } catch {}
+    function renderQA() {
+      const wrap = document.getElementById('qa-list');
+      wrap.innerHTML = qaItems.map((t, i) => `
+        <label class="flex items-start gap-2.5 p-2.5 rounded-xl border text-xs cursor-pointer" style="background:${saved[i] ? 'var(--success-soft)' : 'var(--bg)'}; border-color:${saved[i] ? 'var(--success)' : 'var(--border)'};">
+          <input type="checkbox" ${saved[i] ? 'checked' : ''} data-i="${i}" class="w-4 h-4 mt-0.5 accent-[#1D7A55]" />
+          <span class="${saved[i] ? 'line-through opacity-80' : ''}">${t}</span>
+        </label>
+      `).join('');
+      wrap.querySelectorAll('input').forEach(inp => inp.addEventListener('change', e => {
+        saved[e.target.dataset.i] = e.target.checked;
+        try { localStorage.setItem('ih_p1_qa', JSON.stringify(saved)); } catch {}
+        renderQA();
+      }));
+    }
+    renderQA();
+
+    document.getElementById('theme-btn').addEventListener('click', () => {
+      const h = document.documentElement;
+      const next = h.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      h.setAttribute('data-theme', next);
+      document.getElementById('theme-btn').textContent = next === 'light' ? '☾ Dark' : '☀ Light';
+    });
+  </script>
+</body>
+</html>
