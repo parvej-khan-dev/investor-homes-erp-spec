@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investor Home’s — Consolidated PRD & Detailed Spec v3.0</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* =====================================================================
+       STANDALONE DESIGN SYSTEM — Archival Ivory & Deep Forest + Obsidian Dark
+       Zero external host dependency — crisp in every browser & print-to-PDF
+       ===================================================================== */
+    :root, [data-theme="light"] {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFE7;
+      --sidebar-bg: #F4F0E8;
+      --border: #DDD6C9;
+      --border-soft: #E9E4DA;
+      --ink: #16221F;
+      --ink-muted: #586460;
+      --ink-faint: #84908C;
+      --accent: #B4532A;
+      --accent-soft: #F9EBE4;
+      --primary: #16404D;
+      --primary-ink: #FFFFFF;
+      --primary-soft: #E6EFF2;
+      --navy: #223B5B;
+      --success: #1D7A55;
+      --success-soft: #E5F4ED;
+      --warning: #B57315;
+      --warning-soft: #FDF3E1;
+      --danger: #B43737;
+      --danger-soft: #FCEAEA;
+      --code-bg: #F0ECE3;
+      --shadow: 0 12px 32px -18px rgba(22, 34, 31, 0.22);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0D1211;
+      --surface: #141B19;
+      --surface-alt: #1A2320;
+      --sidebar-bg: #101615;
+      --border: #2A3532;
+      --border-soft: #202926;
+      --ink: #EFECE6;
+      --ink-muted: #98A5A0;
+      --ink-faint: #677570;
+      --accent: #E28052;
+      --accent-soft: #2D1D16;
+      --primary: #44A8BC;
+      --primary-ink: #081214;
+      --primary-soft: #13282D;
+      --navy: #7FA3CF;
+      --success: #3DB887;
+      --success-soft: #132920;
+      --warning: #E6A844;
+      --warning-soft: #2B2112;
+      --danger: #E16B6B;
+      --danger-soft: #2E1717;
+      --code-bg: #1D2724;
+      --shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .font-serif-display {
+      font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+    .font-mono-spec {
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .paper-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 42%, transparent) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    @keyframes dashMove { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+    .anim-arrow { stroke-dasharray: 7 5; animation: dashMove 1.15s linear infinite; }
+    .anim-arrow-slow { stroke-dasharray: 6 6; animation: dashMove 2.1s linear infinite; }
+    @keyframes enterUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .enter-up { animation: enterUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.3); } }
+    .pulse-dot { animation: pulseDot 1.9s ease-in-out infinite; }
+
+    details summary { list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(90deg); }
+    .chev { transition: transform 0.2s ease; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+    /* Print book container stays hidden on screen */
+    #print-book { display: none; }
+    #sidebar-backdrop { display: none; }
+    #sidebar-backdrop.open { display: block; }
+
+    /* FULL COMPLETE SPEC PDF PRINT STYLES */
+    @page { size: A4; margin: 14mm 12mm; }
+    @media print {
+      html, body, [data-theme="dark"], [data-theme="light"] {
+        --bg: #FFFFFF !important;
+        --surface: #FFFFFF !important;
+        --surface-alt: #F6F5F2 !important;
+        --border: #D4CFC5 !important;
+        --border-soft: #E5E1D9 !important;
+        --ink: #111816 !important;
+        --ink-muted: #4A5451 !important;
+        --ink-faint: #6D7774 !important;
+        --primary: #16404D !important;
+        --primary-ink: #FFFFFF !important;
+        --primary-soft: #EBF2F4 !important;
+        --accent: #B4532A !important;
+        --accent-soft: #FBF0EB !important;
+        --success: #1D7A55 !important;
+        --success-soft: #EAF5F0 !important;
+        --warning: #9C6210 !important;
+        --warning-soft: #FDF5E6 !important;
+        --danger: #B43737 !important;
+        --danger-soft: #FCEFEF !important;
+        --code-bg: #F3F1EC !important;
+        background: #FFFFFF !important;
+        color: #111816 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #sidebar, #topbar, #sidebar-backdrop, .no-print { display: none !important; }
+      body.printing-full #main-shell { display: none !important; }
+      body.printing-full #print-book { display: block !important; }
+      #main-shell { margin-left: 0 !important; }
+      .pdf-page-break { break-before: page; page-break-before: always; }
+      .spec-card, table, tr, .keep-together { break-inside: avoid; page-break-inside: avoid; }
+      .anim-arrow, .anim-arrow-slow { animation: none !important; stroke-dasharray: none !important; }
+      .shadow, [style*="box-shadow"] { box-shadow: none !important; }
+      details > div { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE BACKDROP -->
+  <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-black/45 lg:hidden"></div>
+
+  <!-- PERSISTENT LEFT SIDEBAR -->
+  <aside id="sidebar" class="fixed top-0 left-0 bottom-0 z-50 w-72 border-r flex flex-col transition-transform duration-200 -translate-x-full lg:translate-x-0" style="background: var(--sidebar-bg); border-color: var(--border);">
+    <div class="p-4 border-b flex items-center justify-between gap-2" style="border-color: var(--border);">
+      <div class="min-w-0">
+        <div class="text-xs font-mono-spec uppercase tracking-widest" style="color: var(--accent);">Consolidated PRD · v3.0</div>
+        <div class="font-serif-display text-lg font-bold truncate">Investor Home’s</div>
+        <div class="text-xs truncate" style="color: var(--ink-muted);">14 Modules · Zero Duplicates</div>
+      </div>
+      <button id="close-sidebar-btn" class="lg:hidden p-1.5 rounded-lg border text-xs" style="border-color: var(--border);">✕</button>
+    </div>
+
+    <div class="p-3 border-b space-y-2" style="border-color: var(--border);">
+      <input id="global-search" type="text" placeholder="Search module, field, API, rule..." class="w-full px-3 py-2 rounded-lg border text-xs focus:outline-none" style="background: var(--surface); border-color: var(--border); color: var(--ink);" />
+      <div class="flex flex-wrap gap-1">
+        <button data-phase="ALL" class="phase-pill px-2 py-1 rounded text-xs font-mono-spec font-semibold" style="background: var(--primary); color: var(--primary-ink);">All</button>
+        <button data-phase="MVP" class="phase-pill px-2 py-1 rounded text-xs font-mono-spec border" style="background: var(--surface); border-color: var(--border); color: var(--ink-muted);">MVP</button>
+        <button data-phase="GROWTH" class="phase-pill px-2 py-1 rounded text-xs font-mono-spec border" style="background: var(--surface); border-color: var(--border); color: var(--ink-muted);">Growth</button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-3 space-y-4">
+      <div class="space-y-1">
+        <div class="px-2 text-xs font-mono-spec uppercase tracking-wider" style="color: var(--ink-faint);">Blueprint & Plan</div>
+        <button data-view="overview" class="nav-item w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium transition-colors">00 · Executive Overview</button>
+        <button data-view="portals" class="nav-item w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium transition-colors">00B · 5 User Portals & Screens</button>
+        <button data-view="flows" class="nav-item w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium transition-colors">00C · Flows, Waterfalls & Plans</button>
+        <button data-view="integrations" class="nav-item w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium transition-colors">00D · 12 APIs & Cost Reference</button>
+        <button data-view="roadmap" class="nav-item w-full text-left px-2.5 py-2 rounded-lg text-xs font-medium transition-colors">00E · Roadmap & 20-Pt Checklist</button>
+      </div>
+
+      <div class="space-y-1">
+        <div class="px-2 flex items-center justify-between text-xs font-mono-spec uppercase tracking-wider" style="color: var(--ink-faint);">
+          <span>14 Consolidated Modules</span>
+          <span id="visible-mod-count">14</span>
+        </div>
+        <div id="sidebar-modules" class="space-y-0.5"></div>
+      </div>
+    </div>
+
+    <div class="p-3 border-t space-y-2" style="border-color: var(--border); background: var(--surface-alt);">
+      <div class="flex items-center justify-between text-xs">
+        <span class="font-medium">Acceptance QA Signed</span>
+        <span id="qa-progress-label" class="font-mono-spec font-bold" style="color: var(--primary);">0 / 0</span>
+      </div>
+      <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--border);">
+        <div id="qa-progress-bar" class="h-full transition-all duration-300" style="width: 0%; background: var(--success);"></div>
+      </div>
+      <button id="sidebar-pdf-btn" class="w-full py-2 rounded-lg text-xs font-semibold transition-opacity hover:opacity-90" style="background: var(--accent); color: #FFFFFF;">
+        ⬇ Download Complete Spec PDF
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN INTERACTIVE SHELL -->
+  <div id="main-shell" class="lg:ml-72 min-h-screen flex flex-col">
+    <header id="topbar" class="sticky top-0 z-30 border-b backdrop-blur px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2" style="background: color-mix(in srgb, var(--bg) 92%, transparent); border-color: var(--border);">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="open-sidebar-btn" class="lg:hidden px-2.5 py-1.5 rounded-lg border text-xs font-medium" style="border-color: var(--border); background: var(--surface); color: var(--ink);">☰ Menu</button>
+        <div id="breadcrumb" class="text-xs font-mono-spec truncate" style="color: var(--ink-muted);">00 · Executive Overview</div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="expand-all-btn" class="hidden md:inline-flex px-2.5 py-1.5 rounded-lg border text-xs font-medium" style="border-color: var(--border); background: var(--surface); color: var(--ink);">Expand All</button>
+        <button id="theme-toggle" class="px-2.5 py-1.5 rounded-lg border text-xs font-medium" style="border-color: var(--border); background: var(--surface); color: var(--ink);">☾ Dark</button>
+        <button id="print-current-btn" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-lg border text-xs font-medium" style="border-color: var(--border); background: var(--surface); color: var(--ink);">Print View</button>
+        <button id="download-full-pdf-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap" style="background: var(--primary); color: var(--primary-ink);">⬇ Download PDF</button>
+      </div>
+    </header>
+
+    <main id="content" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6"></main>
+
+    <footer class="border-t px-4 sm:px-8 py-5 text-xs flex flex-col sm:flex-row justify-between gap-2" style="border-color: var(--border); color: var(--ink-muted);">
+      <span>Investor Home’s · Consolidated PRD v3.0 · Aligned with <code class="font-mono-spec">PRD.md</code> &amp; <code class="font-mono-spec">requrnemt.md</code></span>
+      <span>14 Modules · L1 Pres→L10 SO · ₹10k MLM (L1–L6 Bonus / L1–L10 Sale) · Dynamic Franchise Plans</span>
+    </footer>
+  </div>
+
+  <!-- FULL BOOK PRINT CONTAINER (Populated on-demand for Complete Spec PDF) -->
+  <div id="print-book" class="max-w-5xl mx-auto p-6 space-y-8"></div>
+
+  <script>
+    // =========================================================================
+    // CONSOLIDATED 14-MODULE SPECIFICATION (ZERO DUPLICATION)
+    // Merged old MOD-11 + MOD-16 -> MOD-11 (Hierarchy + ₹10k Fee + MLM Tree)
+    // Merged old MOD-14 + MOD-15 -> MOD-14 (Reports + Search + Audit + Governance)
+    // =========================================================================
+    const MODULES = [
+      {
+        id: 'MOD-01', phase: 'MVP', reqRef: 'Sec 1, 2, 20, 23, 29',
+        title: 'Authentication, Multi-Brand Tenancy & RBAC',
+        tagline: 'Single backend for Investor Home’s, Arsh Realty, Arsh Infra & future brands with strict role, session, and Franchise policy gates.',
+        roles: ['Admin', 'Agent (Android+iOS)', 'Customer', 'Builder', 'Franchises'],
+        summary: 'Establishes secure identity (OTP / Password / 2FA), multi-company tenant scoping (`company_id`), dynamic per-user permission flags, and API-level isolation for the 5 user portals.',
+        subFeatures: [
+          { name: 'Multi-Company Tenant Switcher', desc: 'Every project, lead, booking, receipt, and user binds to a company_id (Investor Home’s, Arsh Realty, Arsh Infra). Admin toggles consolidated vs single-brand views.' },
+          { name: 'Flexible Auth & 2FA', desc: 'Admin/Builder/Franchise: Email or Mobile + strong password + optional TOTP/OTP 2FA. Agent & Customer: Mobile OTP login issuing JWT + refresh tokens.' },
+          { name: 'Dynamic Per-User RBAC', desc: '5 role templates plus granular module flags (view, create, edit, delete, approve, export). Admin overrides apply instantly on the next request.' },
+          { name: 'Franchise Hard Guardrail (HTTP 403)', desc: 'Policy middleware blocks all /leads, /bookings/create, and /inventory/sell routes for role=FRANCHISE.' },
+          { name: 'Session & Login Security', desc: 'OTP rate limiting, device binding option, remote logout, failed-attempt lockouts, and IP/device login history.' }
+        ],
+        fields: [
+          ['user_id', 'UUID', 'Yes', 'Primary key referenced across all tables'],
+          ['company_ids', 'UUID[]', 'Yes', 'Authorized brand tenants'],
+          ['role', 'ENUM', 'Yes', 'ADMIN | AGENT | CUSTOMER | BUILDER | FRANCHISE'],
+          ['mobile / email', 'VARCHAR', 'Yes', 'Normalized E.164 mobile; email required for Admin/Builder'],
+          ['kyc_status', 'ENUM', 'Yes', 'PENDING | SUBMITTED | VERIFIED | REJECTED'],
+          ['is_2fa_enabled', 'BOOLEAN', 'Yes', 'Default true for Admin; optional for others'],
+          ['account_status', 'ENUM', 'Yes', 'PENDING_FEE | ACTIVE | SUSPENDED']
+        ],
+        automations: [
+          'New user activated → Welcome WhatsApp + SMS login link',
+          '5 failed logins → 15-min lockout + security alert to Admin',
+          'New device login → OTP challenge + login history log entry'
+        ],
+        edgeCases: [
+          'Cross-tenant token tampering returns HTTP 403 immediately.',
+          'Deactivating an Agent with open leads forces Admin reassignment while preserving historical booking attribution.',
+          'Duplicate customer mobiles support Admin account merge without losing sequential receipts.'
+        ],
+        apis: [
+          ['POST', '/api/v1/auth/otp/send', 'Rate-limited SMS/WA OTP dispatch'],
+          ['POST', '/api/v1/auth/login', 'OTP or password → JWT + refresh token'],
+          ['GET/PUT', '/api/v1/admin/permissions/:userId', 'Granular RBAC matrix editor'],
+          ['GET/DELETE', '/api/v1/auth/sessions', 'List & revoke active device sessions']
+        ],
+        acceptance: [
+          'Franchise JWT receives HTTP 403 on all lead, booking, and property buy/sell endpoints.',
+          'Permission revocations apply immediately without waiting for token expiry.',
+          'Every login success/failure records IP, device, timestamp, and user_id.'
+        ]
+      },
+      {
+        id: 'MOD-02', phase: 'MVP', reqRef: 'Sec 3, 21, 29 + Ecosystem Upgrade',
+        title: 'Projects, Plots, Flats & Villas Inventory + RERA Vault',
+        tagline: 'Builder upload portal for Plots, Flats & Villas with Admin approval, dynamic Cost Sheets & RERA compliance docs.',
+        roles: ['Admin', 'Builder', 'Agent (Android+iOS)', 'Customer'],
+        summary: 'Supports multi-asset real estate developments (Plots in sq.yd, Flats by tower/floor/BHK, Villas with plot + built-up area), gated behind Admin review before publishing live.',
+        subFeatures: [
+          { name: 'Builder Upload & Admin Approval Queue', desc: 'Builders create projects in DRAFT → submit to PENDING_REVIEW. Only after Admin verifies RERA, title docs, and rate card does the project publish LIVE.' },
+          { name: 'Multi-Asset Bulk Import', desc: 'Manual forms + CSV/Excel bulk uploader with dry-run validation for Plots, Flats, and Villas.' },
+          { name: 'Dynamic Cost-Sheet Engine', desc: 'Base Price + PLC (Corner/Park/Main Road) + Floor Rise + Development Charges + Parking/Clubhouse + Stamp Duty + GST + TDS u/s 194-IA (1% ≥ ₹50L).' },
+          { name: 'RERA & Legal Disclosures', desc: 'Stores RERA ID, expiry alerts, approved layouts, NOCs, and Quarterly Progress Reports (QPR).' }
+        ],
+        fields: [
+          ['project_id / builder_id', 'UUID', 'Yes', 'Linked to company_id'],
+          ['asset_type', 'ENUM', 'Yes', 'PLOT | FLAT | VILLA | MIXED'],
+          ['rera_number / expiry', 'VARCHAR / DATE', 'Rec.', 'Shown publicly on Customer Portal'],
+          ['google_lat_lng', 'POINT', 'Yes', 'Map pin for site visits & directions'],
+          ['unit_number / size', 'VARCHAR / DEC', 'Yes', 'Unique inside project (e.g., A-101, T1-402)'],
+          ['base_rate_per_unit', 'DECIMAL(12,2)', 'Yes', 'Per sq.yd (plots) or sq.ft (flats/villas)'],
+          ['plc_value', 'DECIMAL', 'No', 'Corner / Park / Road surcharge'],
+          ['approval_status', 'ENUM', 'Yes', 'DRAFT | PENDING_REVIEW | LIVE | ARCHIVED']
+        ],
+        automations: [
+          'Builder submits listing → Admin review alert',
+          'Admin approves → Instant live sync to Agent App & Customer Portal',
+          'Rate change → Updates unsold cost sheets only + notifies active Agents + logs Audit'
+        ],
+        edgeCases: [
+          'Editing rate on BOOKED unit is blocked — only AVAILABLE inventory recalculates.',
+          'Duplicate unit numbers in Excel upload show exact row errors before commit.',
+          'RERA expiry ≤30 days triggers Admin compliance warning banner.'
+        ],
+        apis: [
+          ['POST', '/api/v1/builder/projects', 'Create draft project (Plots/Flats/Villas)'],
+          ['POST', '/api/v1/projects/:id/units/import', 'Dry-run validated CSV/Excel import'],
+          ['POST', '/api/v1/admin/projects/:id/approve', 'Approve/reject Builder submission'],
+          ['GET', '/api/v1/units/:id/cost-sheet', 'Itemized live price/tax breakdown']
+        ],
+        acceptance: [
+          'Unapproved Builder listings never appear on Customer Portal or Agent search.',
+          'Cost sheet accurately sums Base + PLC + Dev Charges + GST + TDS flag.',
+          'Price updates never mutate already booked snapshots.'
+        ]
+      },
+      {
+        id: 'MOD-03', phase: 'MVP', reqRef: 'Sec 4 + Race-Lock Engine',
+        title: 'Interactive Digital Plot Map & Real-Time Locking',
+        tagline: 'Live zoomable township layout & tower stack chart with atomic row-level locking to stop double-booking.',
+        roles: ['Admin', 'Agent (Android+iOS)', 'Customer', 'Builder', 'Franchises'],
+        summary: 'Turns CAD/layout drawings into live clickable polygons across 6 inventory states, backed by distributed locking and WebSocket updates (<1 sec sync across mobile and web).',
+        subFeatures: [
+          { name: '6 Color-Coded States', desc: '🟢 Available · 🟡 Hold (temporary lock) · 🔵 Booked · 🔴 Sold/Registered · ⚫ Cancelled · 🟣 Franchise-Locked (plan term — blocked from sales).' },
+          { name: 'Polygon Map Editor + Flat Stack Chart', desc: 'Admin maps layout image/SVG polygons once; apartments render Floor × Unit stack matrix automatically.' },
+          { name: 'Atomic Lock Engine (Zero Double-Booking)', desc: 'DB transaction (`SELECT ... FOR UPDATE`) grants lock to first commit and rejects concurrent callers with HTTP 409 Conflict.' },
+          { name: 'Live WebSocket Broadcast', desc: 'Instant color updates on every connected Android/iOS app and browser tab.' }
+        ],
+        fields: [
+          ['map_polygon_svg', 'TEXT', 'Yes', 'Normalized clickable coordinates'],
+          ['inventory_status', 'ENUM', 'Yes', 'AVAILABLE | HOLD | BOOKED | SOLD | CANCELLED | FRANCHISE_LOCKED'],
+          ['locked_by_user_id', 'UUID', 'No', 'Temporary Hold owner'],
+          ['lock_expires_at', 'TIMESTAMP', 'No', 'Auto-release TTL (e.g., 15m checkout / 24h Admin)'],
+          ['facing / road_width_ft', 'ENUM / INT', 'Plot', 'Orientation & road width metadata']
+        ],
+        automations: [
+          'Hold placed → WebSocket pushes live yellow flip to all connected users',
+          'TTL expires → Cron flips HOLD → AVAILABLE + alerts Agent 10 mins prior',
+          'Franchise plot assigned → Hard-locked as FRANCHISE_LOCKED'
+        ],
+        edgeCases: [
+          '20 simultaneous Hold taps on 1 plot → exactly 1 succeeds; 19 receive HTTP 409.',
+          'Offline mobile app blocks Hold/Book buttons with "Last synced X min ago" warning.',
+          'Manual Admin release demands reason logged in Audit Trail.'
+        ],
+        apis: [
+          ['GET', '/api/v1/projects/:id/map-state', 'Polygons + live status colors'],
+          ['POST', '/api/v1/units/:id/hold', 'Atomic race-safe lock with TTL'],
+          ['POST', '/api/v1/units/:id/release', 'Release hold (Owner or Admin)'],
+          ['WS', '/ws/inventory/:projectId', 'Real-time status stream']
+        ],
+        acceptance: [
+          'Concurrent stress test on 1 plot grants exactly 1 lock and returns 409 for all others.',
+          'Expired holds auto-release within 60 seconds.',
+          'Franchise-locked plots cannot be held or booked by Agents or Customers.'
+        ]
+      },
+      {
+        id: 'MOD-04', phase: 'MVP', reqRef: 'Sec 5, 25 + Portal Capture',
+        title: 'Lead CRM, Deduplication & Portal Capture',
+        tagline: 'Centralized inbox across 14+ sources with 10-stage pipeline, duplicate merging & first-agent source protection.',
+        roles: ['Admin', 'Agent (Android+iOS)'],
+        summary: 'Aggregates leads from social ads, property portals, websites, and walk-ins into one clean pipeline — eliminating lost leads and agent attribution fights.',
+        subFeatures: [
+          { name: '14+ Omnichannel Lead Sources', desc: 'Facebook, Instagram, Google Ads, Website/Landing Pages, WhatsApp, 99acres, MagicBricks, Housing.com, Square Yards, Referral, Direct Call, Walk-in, Agent, Other.' },
+          { name: '10-Stage Sales Pipeline', desc: 'New → Contacted → Interested → Site Visit Planned → Site Visit Done → Negotiation → Booking → Not Interested → Future Follow-up → Lost (Lost Reason mandatory).' },
+          { name: 'Mobile Dedup & Re-Enquiry Log', desc: 'Normalizes 10-digit mobile; duplicate enquiries append a timeline note instead of duplicating cards.' },
+          { name: 'Source Protection Window', desc: 'Locks buyer mobile to first registered Agent (configurable 30/60 days) to prevent commission disputes.' }
+        ],
+        fields: [
+          ['lead_id', 'UUID', 'Yes', 'Unique CRM lead ID'],
+          ['full_name / mobile', 'VARCHAR', 'Yes', 'Normalized indexed mobile for instant dedup'],
+          ['budget_min / max', 'DECIMAL', 'No', 'Filter matching inventory'],
+          ['interested_project_id', 'UUID', 'No', 'Target project / unit preference'],
+          ['source / utm_campaign', 'ENUM / TEXT', 'Yes', 'Origin & ad creative tracking'],
+          ['status / lost_reason', 'ENUM', 'Yes', '10 pipeline states; reason required on Lost'],
+          ['protection_expires_at', 'TIMESTAMP', 'Yes', 'First-source ownership lock expiry']
+        ],
+        automations: [
+          'Lead created → Instant WhatsApp Welcome + Brochure + Map Pin',
+          'Duplicate enquiry → Timeline note + push ping to current owner',
+          'Landing page form → Auto-tags project_id & UTM campaign params'
+        ],
+        edgeCases: [
+          'Agent tries to register a mobile locked by another team → blocked with masked expiry notice.',
+          'Bulk CSV bad phone rows export to downloadable Error CSV without aborting valid rows.',
+          'Ad webhook bursts (500 leads/min) buffer via async queue (zero drops).'
+        ],
+        apis: [
+          ['POST', '/api/v1/webhooks/leads/:source', 'HMAC-verified portal/ad ingestion'],
+          ['GET', '/api/v1/leads', 'Paginated filtered lead inbox'],
+          ['POST', '/api/v1/leads/:id/notes', 'Append remarks/activity'],
+          ['PATCH', '/api/v1/leads/:id/status', 'Validated pipeline transition']
+        ],
+        acceptance: [
+          'FB/Website webhook inserts lead in <5s with UTM params preserved.',
+          'Submitting same mobile twice produces 1 lead with 2 timeline events.',
+          'Lost status cannot be saved without a structured Lost Reason.'
+        ]
+      },
+      {
+        id: 'MOD-05', phase: 'MVP', reqRef: 'Sec 6',
+        title: 'Lead Auto-Assignment & SLA Routing Engine',
+        tagline: 'Zero idle leads via Round Robin, Location, Project & Performance routing + SLA escalation & audited transfers.',
+        roles: ['Admin', 'Agent (Android+iOS)'],
+        summary: 'Automatically distributes incoming inquiries to active, on-duty Agents with optional first-call SLA timers and bulk reassignment tools.',
+        subFeatures: [
+          { name: '4 Routing Algorithms', desc: 'Round Robin · Location/City Based · Project Specialization · Performance Weighted.' },
+          { name: 'Duty / Leave Toggle', desc: 'Agents toggle On-Duty / On-Leave so hot leads never stall on unavailable staff.' },
+          { name: 'SLA Escalation Timer', desc: 'Optional timer (e.g., 15–30 min in working hours) auto-reassigns uncontacted leads.' },
+          { name: 'Manual & Bulk Transfer', desc: 'Reassign 1 or 500 leads with mandatory reason, keeping full call & note history.' }
+        ],
+        fields: [
+          ['rule_id / priority', 'UUID / INT', 'Yes', 'Top-down first-match evaluation'],
+          ['strategy', 'ENUM', 'Yes', 'ROUND_ROBIN | LOCATION | PROJECT | PERFORMANCE'],
+          ['eligible_agent_ids', 'UUID[]', 'Yes', 'Active agent rotation pool'],
+          ['sla_minutes', 'INT', 'No', 'Max first-contact delay before escalation']
+        ],
+        automations: [
+          'Lead assigned → High-priority Push + WA alert to Agent',
+          'SLA missed → Auto-reassign to next eligible agent / Manager',
+          'Manual transfer → Notify old & new owner + write Audit Log'
+        ],
+        edgeCases: [
+          'All eligible agents on leave → routes safely to default Manager queue.',
+          'Mid-month recruit initializes at pool average so Round Robin stays fair.',
+          'Bulk reassignment auto-skips already BOOKED leads.'
+        ],
+        apis: [
+          ['POST', '/api/v1/admin/routing-rules', 'Create/reorder assignment rules'],
+          ['POST', '/api/v1/leads/bulk-transfer', 'Bulk transfer w/ reason'],
+          ['PATCH', '/api/v1/agents/availability', 'On-Duty / On-Leave toggle']
+        ],
+        acceptance: [
+          '10 leads under Round Robin to 5 active agents allocate exactly 2 each.',
+          'On-Leave agents receive 0 auto-assigned leads.',
+          'Transfers preserve 100% of prior history.'
+        ]
+      },
+      {
+        id: 'MOD-06', phase: 'GROWTH', reqRef: 'Sec 7, 19',
+        title: 'WhatsApp Business API, SMS (DLT) & Cloud Calling',
+        tagline: '9 automated WhatsApp templates, TRAI DLT SMS fallback & Exotel/Knowlarity click-to-call with consent recording.',
+        roles: ['Admin', 'Agent (Android+iOS)', 'Customer'],
+        summary: 'Brings every call, WhatsApp brochure, payment reminder, and SMS into the CRM timeline so personal phones never hold company data.',
+        subFeatures: [
+          { name: '9 Automated WhatsApp Templates', desc: 'Welcome · Project Details · Brochure PDF · Map Location · Site Visit Confirmation · Booking Confirmation · Payment Reminder · Birthday/Wishes · Follow-up Reminder.' },
+          { name: 'Click-to-Call Cloud Telephony', desc: 'Bridges Agent & Customer through company virtual number with optional number masking, call duration & consent-based recording links.' },
+          { name: 'TRAI DLT SMS Fallback', desc: 'If WhatsApp fails or number lacks WhatsApp, critical OTPs and payment reminders automatically fall back to DLT SMS.' }
+        ],
+        fields: [
+          ['message_id / channel', 'UUID / ENUM', 'Yes', 'WHATSAPP | SMS | EMAIL | PUSH'],
+          ['template_key', 'VARCHAR(60)', 'Yes', 'Mapped to Meta / DLT ID'],
+          ['delivery_status', 'ENUM', 'Yes', 'QUEUED | SENT | DELIVERED | READ | FAILED'],
+          ['call_id / duration_sec', 'UUID / INT', 'Call', 'CDR call metadata'],
+          ['recording_url', 'TEXT', 'No', 'Signed audio playback URL (legal flag gated)']
+        ],
+        automations: [
+          'Missed virtual-number call → Creates/matches lead + pings Agent',
+          'WA delivery failure → Automatic DLT SMS fallback',
+          'Daily morning job → Birthday/Festival wishes to opted-in buyers'
+        ],
+        edgeCases: [
+          '"STOP" reply opts customer out of Marketing templates while keeping Utility receipts active.',
+          'Low BSP/Exotel wallet balance warns Admin before campaigns stall.',
+          'Recording disabled cleanly where prohibited by policy/state rules.'
+        ],
+        apis: [
+          ['POST', '/api/v1/comms/whatsapp/send', 'Send approved template via BSP'],
+          ['POST', '/api/v1/webhooks/whatsapp', 'Delivery / read / reply webhook'],
+          ['POST', '/api/v1/telephony/click-to-call', 'Initiate bridged call'],
+          ['POST', '/api/v1/webhooks/telephony', 'CDR & recording URL callback']
+        ],
+        acceptance: [
+          'All calls, WA, and SMS appear chronologically on the Lead timeline.',
+          'Opted-out customers receive zero promotional broadcasts.',
+          'Number masking blocks raw phone copy when enabled.'
+        ]
+      },
+      {
+        id: 'MOD-07', phase: 'MVP', reqRef: 'Sec 8',
+        title: 'Site Visit Management & GPS Check-In',
+        tagline: 'Scheduling, pickup logistics, mobile geo-fence check-in & mandatory post-visit feedback intelligence.',
+        roles: ['Admin', 'Agent (Android+iOS)', 'Customer'],
+        summary: 'Tracks the highest-leverage conversion step in plotting/real estate with pickup coordination, anti-fake GPS check-in, and structured plot interest feedback.',
+        subFeatures: [
+          { name: 'Scheduler & Pickup Logistics', desc: 'Customer, Project, Date/Time, Agent, Pickup Address + Google Map link, optional cab details.' },
+          { name: '5 Status Lifecycle', desc: 'Planned → Confirmed → Completed → Cancelled / Rescheduled (logs reschedule count).' },
+          { name: 'GPS Geo-Fence Check-In', desc: 'Verifies Agent is within ~500m of project site pin on Android/iOS.' },
+          { name: 'Mandatory Post-Visit Sheet', desc: 'Captures Interest Score (Hot/Warm/Cold), shortlisted plots, revised budget & next follow-up date.' }
+        ],
+        fields: [
+          ['visit_id / lead_id', 'UUID', 'Yes', 'Linked buyer visit'],
+          ['scheduled_at / status', 'TIMESTAMP / ENUM', 'Yes', 'PLANNED | CONFIRMED | COMPLETED | CANCELLED | RESCHEDULED'],
+          ['checkin_lat_lng', 'POINT', 'No', 'Geo-verified timestamped check-in'],
+          ['interested_unit_ids', 'UUID[]', 'No', 'Shortlisted plots/flats'],
+          ['feedback_notes', 'TEXT', 'Cond.', 'Required to mark COMPLETED']
+        ],
+        automations: [
+          'Visit scheduled → WA confirmation w/ Map pin & Agent details',
+          '2 hrs prior → Reminder Push to Agent + WA to Customer',
+          'Marked Completed → Lead flips to "Site Visit Done"'
+        ],
+        edgeCases: [
+          '2+ reschedules auto-flag Manager for intervention.',
+          'Poor indoor GPS logs "Unverified GPS" warning flag instead of blocking completion.',
+          'Walk-in dispute resolved by MOD-04 source-protection timestamp.'
+        ],
+        apis: [
+          ['POST', '/api/v1/site-visits', 'Schedule visit & send WA invite'],
+          ['POST', '/api/v1/site-visits/:id/checkin', 'Record GPS check-in'],
+          ['PATCH', '/api/v1/site-visits/:id/complete', 'Submit mandatory feedback']
+        ],
+        acceptance: [
+          'Cannot close visit as COMPLETED without feedback & next follow-up date.',
+          'Rescheduling auto-dispatches updated WA invite.',
+          'Visit-to-Booking ratio computes accurately per Agent & Project.'
+        ]
+      },
+      {
+        id: 'MOD-08', phase: 'MVP', reqRef: 'Sec 9, 11 + Checkout',
+        title: 'Online Booking & Atomic Checkout Workflow',
+        tagline: 'Converts available/held units into Bookings with sequential IDs, frozen price & hierarchy snapshots, and instant receipts.',
+        roles: ['Admin', 'Agent (Android+iOS)', 'Customer'],
+        summary: 'Supports both Customer online PG checkout and Agent booking requests. Snapshots exact cost sheet and L1–L10 upline tree at booking time so future edits never corrupt old deals.',
+        subFeatures: [
+          { name: 'Atomic Booking Transaction', desc: 'Single DB transaction generates Booking ID (IH-YYYY-XXXX), flips unit → BOOKED, builds payment schedule, freezes hierarchy_snapshot & cost_sheet_snapshot, and queues PDF receipt.' },
+          { name: 'Payment Verification Modes', desc: 'Online PG payments auto-confirm via webhook; Cheque/Cash/NEFT sit in PENDING_VERIFICATION until Admin clears bank credit.' },
+          { name: 'Cancellation & Refund Flow', desc: 'Admin-only cancel calculates refund deduction, re-queues unit safely, records Audit Trail, and triggers Commission Clawback.' }
+        ],
+        fields: [
+          ['booking_id', 'VARCHAR(30)', 'Yes', 'Sequential IH-YYYY-XXXX'],
+          ['customer_id / unit_id', 'UUID', 'Yes', 'Buyer & locked unit'],
+          ['hierarchy_snapshot', 'JSONB', 'Yes', 'Freezes exact L1–L10 upline at booking!'],
+          ['cost_sheet_snapshot', 'JSONB', 'Yes', 'Immutable rate, PLC, GST & TDS copy'],
+          ['total_deal_value / booking_amt', 'DECIMAL', 'Yes', 'Contract value & initial token'],
+          ['payment_mode / status', 'ENUM', 'Yes', 'PG_ONLINE | UPI | NEFT | CHEQUE | CASH']
+        ],
+        automations: [
+          'Confirmed → PDF Booking Receipt + WA/Email + Agent Target update',
+          'Cheque entered → 3-day reminder to Accounts to verify clearing',
+          'Frozen snapshot guarantees zero retroactive commission drift'
+        ],
+        edgeCases: [
+          'Late PG payment arriving after hold expired & unit sold → auto-refund/dispute alert.',
+          'Idempotency key stops duplicate bookings on double-tap/retry.',
+          'Agent exits post-booking → historic attribution remains intact.'
+        ],
+        apis: [
+          ['POST', '/api/v1/bookings', 'Create booking w/ idempotency key'],
+          ['POST', '/api/v1/bookings/:id/verify', 'Admin clears offline token'],
+          ['POST', '/api/v1/bookings/:id/cancel', 'Cancel, refund & clawback trigger']
+        ],
+        acceptance: [
+          'Booking ID, unit→BOOKED flip, schedule creation & receipt execute atomically.',
+          'Hierarchy snapshot freezes L1–L10 chain at booking creation.',
+          'Double-submit with same idempotency key creates strictly 1 booking.'
+        ]
+      },
+      {
+        id: 'MOD-09', phase: 'MVP', reqRef: 'Sec 10 + CLP/Interest',
+        title: 'Payment Schedule, Demands & Collection Ledger',
+        tagline: 'Tracks every rupee collected, outstanding & overdue with EMI/CLP milestones, late-fee rules & cheque bounce handling.',
+        roles: ['Admin', 'Customer', 'Agent (View Unlock Status)'],
+        summary: 'Complete financial ledger per booking supporting Down Payment, Monthly/Quarterly Installments, and Construction-Linked Plans (CLP) with automated reminder cadence.',
+        subFeatures: [
+          { name: '5 Payment Types', desc: 'Booking Amount · Installment · Development Charges · Other Charges (PLC/Club/Registry) · Balance Payment.' },
+          { name: 'Live KPI Buckets', desc: 'Total Sale Value · Total Collection · Total Outstanding · Overdue (0–30 / 31–60 / 60+ days).' },
+          { name: 'Auto-Reminders & Late Interest', desc: '7 days before / Due date / +3 / +7 / +15 days overdue alerts + optional delayed-payment interest %.' },
+          { name: 'Sequential Immutable Receipts', desc: 'Receipt numbers are strictly sequential and never deleted — bounced cheques use reversal + Credit Note.' }
+        ],
+        fields: [
+          ['schedule_id / booking_id', 'UUID', 'Yes', 'Installment/milestone row'],
+          ['payment_type', 'ENUM', 'Yes', 'BOOKING | INSTALLMENT | DEVELOPMENT | OTHER | BALANCE'],
+          ['due_date / amount_due', 'DATE / DEC', 'Yes', 'Scheduled demand'],
+          ['utr_or_cheque_no', 'VARCHAR(60)', 'Cond.', 'Bank reconciliation reference'],
+          ['receipt_number', 'VARCHAR(30)', 'Yes', 'Immutable sequential receipt #']
+        ],
+        automations: [
+          'Payment cleared → Receipt PDF + WA/Email + unlocks eligible Sale Commission',
+          'Overdue cadence → Automated WA/SMS/Push reminders',
+          'Partial payment → Instant balance refresh on Customer Portal'
+        ],
+        edgeCases: [
+          'Overpayment auto-credits toward the next unpaid installment.',
+          'Bounced cheque restores outstanding balance + logs penalty charge.',
+          'Total Sale Value − Total Collection strictly equals Total Outstanding across every report.'
+        ],
+        apis: [
+          ['GET', '/api/v1/bookings/:id/ledger', 'Full payment schedule & dues'],
+          ['POST', '/api/v1/payments/record', 'Record offline payment + receipt'],
+          ['POST', '/api/v1/payments/pg/order', 'Create Razorpay/Cashfree order'],
+          ['POST', '/api/v1/payments/:id/bounce', 'Reverse bounced cheque safely']
+        ],
+        acceptance: [
+          'Zero gaps or deletions allowed in sequential receipt numbering.',
+          'PG webhook updates Customer Portal within <10 seconds.',
+          'Ledger equation reconciles accurately across Admin & Reports.'
+        ]
+      },
+      {
+        id: 'MOD-10', phase: 'GROWTH', reqRef: 'Sec 11, 21 + e-Sign',
+        title: 'PDF Document Engine, Aadhaar e-Sign & File Vault',
+        tagline: 'Generates 9 branded PDFs with QR verification, optional Aadhaar e-Sign & AES-256 private cloud KYC vault.',
+        roles: ['Admin', 'Agent', 'Customer', 'Builder', 'Franchises'],
+        summary: 'Automates document issuance across multi-brand letterheads and stores Aadhaar, PAN, Registry, and Agreements behind expiring signed URLs.',
+        subFeatures: [
+          { name: 'All Branded Auto-Generated PDFs', desc: 'Booking Receipt · Payment Receipt · Allotment Letter · Demand Letter · Sale Agreement · Customer Statement · Commission Statement · Agent ₹10k Joining Receipt · Franchise Investment Agreement.' },
+          { name: 'Aadhaar e-Sign & e-Stamp (Optional)', desc: 'Leegality / Digio integration for paperless legal signatures on Agreements & Franchise contracts.' },
+          { name: 'Private Encrypted Cloud Vault', desc: 'AES-256 storage, masked Aadhaar display for non-admins, SHA-256 tamper hash & revision history.' }
+        ],
+        fields: [
+          ['doc_id / entity_id', 'UUID', 'Yes', 'Customer / Booking / Project / Franchise / Agent'],
+          ['doc_category', 'ENUM', 'Yes', 'AADHAAR | PAN | RECEIPT | ALLOTMENT | DEMAND | AGREEMENT | REGISTRY'],
+          ['storage_key', 'TEXT', 'Yes', 'Private S3 path (never public!)'],
+          ['file_hash_sha256', 'CHAR(64)', 'Yes', 'Integrity verification hash'],
+          ['esign_status / version_no', 'ENUM / INT', 'Yes', 'Workflow state & version tracking']
+        ],
+        automations: [
+          'PDF rendered → Saved privately + QR code stamped + delivered',
+          'e-Sign webhook → Archives signed PDF + emails both parties',
+          'Missing PAN on deal > ₹50L → Blocks Allotment Letter until uploaded'
+        ],
+        edgeCases: [
+          'Pre-signed URLs expire in 5–15 min to block link sharing.',
+          'Large registry scans (>25 MB) stream directly to S3 with MIME allow-list.',
+          'Re-uploads increment version_no without overwriting prior legal copy.'
+        ],
+        apis: [
+          ['POST', '/api/v1/documents/presign-upload', 'Secure direct cloud upload token'],
+          ['POST', '/api/v1/documents/generate/:type', 'Render branded PDF snapshot'],
+          ['GET', '/api/v1/documents/:id/download', 'RBAC-checked expiring signed URL'],
+          ['POST', '/api/v1/documents/:id/esign', 'Initiate Aadhaar e-Sign request']
+        ],
+        acceptance: [
+          'Zero KYC files are accessible via unauthenticated public URLs.',
+          'Every PDF carries company logo, authorized signature & valid verify QR.',
+          'File re-uploads preserve full version history.'
+        ]
+      },
+      {
+        id: 'MOD-11', phase: 'MVP', reqRef: 'Sec 12, 12A, 14 (Consolidated)',
+        title: 'Sales Hierarchy (L1→L10), ₹10,000 Agent Joining & MLM Tree',
+        tagline: 'Consolidated org tree: L1 President→L10 SO, ₹10,000 fee-gated sub-agent recruitment, referral QR, targets & incentive schemes.',
+        roles: ['Admin', 'Agent (Android+iOS)'],
+        summary: 'Single unified module replacing duplicate hierarchy/recruitment records. Models Investor Home’s top-down leadership (`L1 President → L10 SO`) AND lets every active Agent recruit sub-agents recursively down 10+ levels after a **₹10,000 joining fee**.',
+        subFeatures: [
+          { name: 'Reversed 10-Level Org Tree', desc: 'L1 President · L2 VP · L3 GM · L4 AGM · L5 BDM · L6 Manager · L7 RM · L8 SM · L9 SH · L10 SO (Field Agent). Fully editable labels.' },
+          { name: '₹10,000 Joining Fee & Activation Gate', desc: 'Default ₹10,000 fee (Admin-editable). Online PG payment activates instantly; NEFT/Cheque/Cash stays PENDING_FEE until Admin approves. Generates sequential Joining Fee Receipt PDF.' },
+          { name: 'Referral Code, Link, QR & MLM Genealogy', desc: 'Every ACTIVE Agent shares a unique invite link/QR. Unlimited width, Closure Table / Materialized Path (`/root/l1/l2/...`) renders 10+ deep levels in <100ms.' },
+          { name: 'Sponsor Lock & Cycle Prevention', desc: 'sponsor_id freezes after fee verification (Admin-only override w/ Audit reason). Graph validator blocks circular loops.' },
+          { name: 'Targets, Leaderboards & Schemes', desc: 'Monthly Revenue/Sq.yd/Booking targets with Achievement %, live rankings, and Admin schemes (Tour, Car, Cash, Bonus, Gift).' }
+        ],
+        fields: [
+          ['agent_user_id / sponsor_id', 'UUID', 'Yes', 'FK→users; sponsor NULL only for Root'],
+          ['hierarchy_rank', 'INT (1–10)', 'Yes', '1 = President (Top), 10 = SO (Base)'],
+          ['referral_code / tree_path', 'VARCHAR / TEXT', 'Yes', 'Unique code + materialized genealogy path'],
+          ['network_depth', 'INT', 'Yes', 'Relative tree depth (1..10+)'],
+          ['joining_fee_amount', 'DECIMAL(10,2)', 'Yes', 'Default ₹10,000.00 snapshot'],
+          ['joining_fee_status', 'ENUM', 'Yes', 'PENDING_FEE | PENDING_VERIFICATION | PAID | REFUNDED | WAIVED'],
+          ['fee_receipt_no / txn_id', 'VARCHAR', 'On Paid', 'Sequential onboarding receipt & UTR/PG ref'],
+          ['target_period / value', 'CHAR(7) / DEC', 'No', 'YYYY-MM monthly target & incentive scheme link']
+        ],
+        automations: [
+          'Recruit opens invite link → Creates PENDING_FEE + sends ₹10,000 PG link on WA/SMS',
+          'Fee cleared → ACTIVE + unlocks own referral code + triggers MOD-12 L1–L6 Joining Bonus',
+          'Target hit (100%) → Push + WA badge + leaderboard highlight',
+          '7 days unpaid PENDING_FEE → Automated reminder to recruit & sponsor'
+        ],
+        edgeCases: [
+          'Suspended mid-tree sponsor stays as INACTIVE node so Levels 2–10 beneath never orphan.',
+          'Duplicate mobile registers under 2 sponsors → first verified payment locks sponsor_id; second flags refund.',
+          'Circular loop (VP placed under own SO) strictly rejected at DB/service layer.',
+          'PENDING_FEE accounts cannot generate invite links or place Plot Holds.'
+        ],
+        apis: [
+          ['POST', '/api/v1/agents/register', 'Signup w/ referral_code (PENDING_FEE)'],
+          ['POST', '/api/v1/agents/joining-fee/order', 'Create ₹10,000 PG order'],
+          ['POST', '/api/v1/admin/agents/:id/approve-fee', 'Approve offline ₹10k fee & activate'],
+          ['GET', '/api/v1/agents/me/downline-tree', 'Fast L1–L10 genealogy & team sales'],
+          ['POST', '/api/v1/admin/targets', 'Assign monthly targets & schemes'],
+          ['POST', '/api/v1/admin/agents/:id/move-sponsor', 'Audited move w/ cycle check']
+        ],
+        acceptance: [
+          'PENDING_FEE agent cannot recruit sub-agents or hold plots.',
+          'Clearing ₹10,000 atomically activates account, issues receipt, locks sponsor & triggers MOD-12.',
+          '10-level tree query (1,000+ nodes) returns in <100ms with zero circular paths.'
+        ]
+      },
+      {
+        id: 'MOD-12', phase: 'GROWTH', reqRef: 'Sec 13 · Exact Dual Waterfalls',
+        title: 'Dual Commission Engine (Joining L1–L6 & Sale L1–L10)',
+        tagline: 'DB-editable exact payouts: ₹3k→₹200 joining bonus (stops L6) + 8%→0.25% sale commission (stops L10) with TDS & clawbacks.',
+        roles: ['Admin', 'Agent (View Own)'],
+        summary: 'Single source of truth for all payouts. Admin manages both exact waterfalls in the database: **(A) Direct Agent Joining Bonus** out of the ₹10,000 fee (**L1–L6 max ₹7,500; ₹2,500 company share**) and **(B) Property Sale Commission** on deal value (**L1–L10 max 20.5%**), with milestone gating, TDS & cancellation clawbacks.',
+        subFeatures: [
+          { name: 'Waterfall A — Joining Bonus (₹10,000 Fee · Strictly L1–L6)', desc: 'L1 ₹3,000 · L2 ₹2,000 · L3 ₹1,000 · L4 ₹800 · L5 ₹500 · L6 ₹200 · L7+ ₹0. Total distributed = ₹7,500 | Company retains = ₹2,500.' },
+          { name: 'Waterfall B — Sale Commission (% Deal · Strictly L1–L10)', desc: 'L1 8% · L2 5% · L3 3% · L4 2% · L5 1% · L6 0.5% · L7 0.25% · L8 0.25% · L9 0.25% · L10 0.25% · L11+ 0%. Max total payout = 20.5% of deal amount.' },
+          { name: 'Extras: Project / Plot / Flat / Campaign Bonuses', desc: 'Optional stackable rules (corner bonus, festival booster) controlled via priority order.' },
+          { name: 'Milestone Gating, TDS & Clawback', desc: 'Sale commission unlocks ELIGIBLE only after buyer pays min % (e.g., 25%). Applies configurable TDS u/s 194H/194O. Booking cancellation auto-posts CLAWBACK debit note.' }
+        ],
+        fields: [
+          ['commission_category', 'ENUM', 'Yes', 'JOINING_BONUS (L1–L6) | SALE_COMMISSION (L1–L10) | BONUS'],
+          ['level_depth', 'INT (1–10)', 'Yes', 'Hard cap: <=6 Joining, <=10 Sale'],
+          ['calc_mode / value', 'ENUM / DEC', 'Yes', 'FLAT_INR (3000..200) | PERCENT (8..0.25)'],
+          ['source_event_id', 'UUID', 'Yes', 'joining_txn_id OR booking_id'],
+          ['min_collection_pct', 'DECIMAL', 'Sale', 'Buyer payment % required to unlock payout'],
+          ['tds_percent / net_payable', 'DECIMAL', 'Yes', 'Gross minus TDS'],
+          ['payout_status / utr', 'ENUM / VARCHAR', 'Yes', 'ACCRUED | ELIGIBLE | APPROVED | PAID | CLAWBACK']
+        ],
+        automations: [
+          '₹10k fee verified → Auto-credits L1→L6 Joining Bonus (stops at L6)',
+          'Buyer payment hits unlock % → Flips L1→L10 Sale Comm ACCRUED → ELIGIBLE',
+          'Admin marks PAID + UTR → Commission Statement PDF + Push/WA',
+          'Booking cancelled → Automatic CLAWBACK ledger entry'
+        ],
+        edgeCases: [
+          'Admin UI rejects Joining Bonus configs whose sum(L1..L6) exceeds the ₹10,000 fee.',
+          'Compliance Caution (India): Legal counsel must review pure recruitment-linked payouts from ₹10,000 joining fees under Direct Selling / Prize Chits laws before enabling auto-disbursement.',
+          'Rule edits NEVER alter past frozen snapshots or already paid statements.'
+        ],
+        apis: [
+          ['GET/PUT', '/api/v1/admin/commission-rules', 'CRUD L1–L6 joining & L1–L10 sale matrices'],
+          ['POST', '/api/v1/commissions/preview/joining/:id', 'Dry-run ₹10k fee split'],
+          ['POST', '/api/v1/commissions/preview/booking/:id', 'Dry-run deal % split'],
+          ['POST', '/api/v1/admin/commissions/payout', 'Approve & settle batch w/ UTR'],
+          ['GET', '/api/v1/agents/me/commissions', 'Agent own ledger (Paid/Pending/TDS)']
+        ],
+        acceptance: [
+          '₹10,000 fee splits exact ₹3,000 / ₹2,000 / ₹1,000 / ₹800 / ₹500 / ₹200 and ₹0 at L7+.',
+          '₹10,00,000 deal splits exact ₹80k / ₹50k / ₹30k / ₹20k / ₹10k / ₹5k / ₹2.5k×4 (Total ₹2,05,000) and ₹0 at L11+.',
+          'Saving Joining Bonus sum > ₹10,000 returns validation error HTTP 422.'
+        ]
+      },
+      {
+        id: 'MOD-13', phase: 'MVP', reqRef: 'User Module · Dynamic Plans DB',
+        title: 'Franchise Module — Dynamic Plans & Plot Investor Portal',
+        tagline: 'Database-driven franchise_plans table (₹10L/1yr→₹20L, ₹20L/4yr→₹50L, ₹50L/10yr→₹1Cr) with NO buy/sell & frozen contracts.',
+        roles: ['Admin', 'Franchises'],
+        summary: 'Admin manages customizable investment tiers in `franchise_plans`. Assigning a Franchise locks their allocated plot(s) as `FRANCHISE_LOCKED` with an immutable contract snapshot and automated maturity alerts.',
+        subFeatures: [
+          { name: 'Dynamic franchise_plans Table (Admin CRUD)', desc: 'Zero hardcoded plans. Seeded examples: ₹10L / 1 Yr → ₹20L · ₹20L / 4 Yr → ₹50L · ₹50L / 10 Yr → ₹1Cr. Add/edit/retire anytime.' },
+          { name: 'Frozen Contract Snapshot', desc: 'Saves plan_snapshot_json at assignment so future plan edits never alter active investor agreements.' },
+          { name: 'Maturity Countdown & 90/60/30/7d Alerts', desc: 'Visual progress bar, expiring badges & omnichannel reminders to Franchise + Admin.' },
+          { name: 'Maturity Resolution Workflow', desc: 'At maturity_date, plot stays safely frozen in MATURED_PENDING until Admin records Renew / Settle Payout (UTR + TDS) / Release Plot.' }
+        ],
+        fields: [
+          ['plan_id / plan_name', 'UUID / VARCHAR', 'Yes', 'DB table franchise_plans PK'],
+          ['investment_amount', 'DECIMAL(14,2)', 'Yes', 'e.g., 10L / 20L / 50L'],
+          ['duration_years / days', 'INT / INT', 'Yes', 'e.g., 1 (365d) / 4 (1460d) / 10 (3650d)'],
+          ['maturity_amount', 'DECIMAL(14,2)', 'Yes', 'e.g., 20L / 50L / 1Cr'],
+          ['investment_id / unit_id', 'UUID', 'Yes', 'Assigned Franchise & locked plot(s)'],
+          ['plan_snapshot_json', 'JSONB', 'Yes', 'Immutable terms frozen at signup'],
+          ['valid_from / maturity_date', 'DATE / DATE', 'Yes', 'Auto-computed duration'],
+          ['investment_status', 'ENUM', 'Yes', 'ACTIVE | EXPIRING_SOON | MATURED_PENDING | RENEWED | SETTLED_RELEASED']
+        ],
+        automations: [
+          'Assigned → Plot locks FRANCHISE_LOCKED + Investment Agreement PDF',
+          '90 / 60 / 30 / 7 days before maturity → Alerts to Franchise & Admin',
+          'Day reached → Flips MATURED_PENDING (never silently auto-releases plot)'
+        ],
+        edgeCases: [
+          'Legal Compliance Note (India): Fixed multi-fold returns on pooled investments can trigger SEBI CIS / RBI NBFC / BUDS Act scrutiny — legal counsel must vet agreement wording before public launch.',
+          'Editing a plan today affects ONLY new assignments; existing contracts keep frozen snapshot.',
+          'Agent trying to hold/book a Franchise plot gets HTTP 409.'
+        ],
+        apis: [
+          ['GET/POST/PUT', '/api/v1/admin/franchise-plans', 'CRUD dynamic DB plans'],
+          ['POST', '/api/v1/admin/franchise-investments', 'Assign plan + lock plot(s)'],
+          ['GET', '/api/v1/franchise/me/portfolio', 'Own plans, countdown & docs'],
+          ['POST', '/api/v1/admin/franchise/:id/renew', 'Rollover w/ addendum PDF'],
+          ['POST', '/api/v1/admin/franchise/:id/settle', 'Record UTR/TDS payout & release']
+        ],
+        acceptance: [
+          'Admin creates new custom plan in DB with zero code deployment.',
+          'Plan edits never alter active contract maturity_amount or dates.',
+          'Plot remains locked through MATURED_PENDING until Admin settles/renews.'
+        ]
+      },
+      {
+        id: 'MOD-14', phase: 'GROWTH', reqRef: 'Sec 15–19, 22, 27, 28, 30–33 (Consolidated)',
+        title: 'Dashboards, 16 Reports, Global Search, Audit & Governance',
+        tagline: 'Consolidated ops backbone: role dashboards, all 16 XLSX/PDF reports, <200ms search, immutable audit logs, daily backups & 100% ownership.',
+        roles: ['Admin', 'Agent (Scoped)', 'Customer (Scoped)', 'Builder (Scoped)', 'Franchises (Scoped)'],
+        summary: 'Single cross-cutting module uniting analytics, notifications, search, security audits, backups, and contractual ownership — removing overlap from earlier drafts.',
+        subFeatures: [
+          { name: 'Role-Scoped Dashboards & 16 Mandatory Reports', desc: 'Daily Sales · Daily Collection · Lead · Follow-up · Site Visit · Booking · Cancellation · Project Sales · Agent Sales · Manager Sales · Commission (Joining+Sale) · Outstanding · Payment Due · Inventory · Target vs Achievement · Profit/Revenue (+ Franchise Maturity). XLSX + PDF export.' },
+          { name: 'Sub-200ms Global Search (Cmd/Ctrl+K)', desc: 'Indexes Customer Name, Mobile, Plot/Unit #, Booking ID, Project, Agent, Receipt # (strictly RBAC-masked).' },
+          { name: 'Immutable Append-Only Audit Trail', desc: 'Captures User, Role, IP, Timestamp & before/after JSON diff for Holds, Bookings, Price Edits, Transfers, Cancellations, Payouts, Franchise actions & Exports. No UPDATE/DELETE grants.' },
+          { name: 'Daily Backups, Encryption & 100% Ownership', desc: 'TLS 1.3, AES-256, 02:00 IST daily snapshots (30d retention + cross-region copy). Source code, DB, AWS, Domain, WA API, DLT, PG & Store accounts owned by Investor Home’s.' }
+        ],
+        fields: [
+          ['report_key / filter_json', 'VARCHAR / JSONB', 'Yes', 'All 16+ reports w/ IST date & brand filters'],
+          ['audit_id', 'BIGSERIAL', 'Yes', 'Append-only immutable row ID'],
+          ['action_type / before / after', 'VARCHAR / JSONB', 'Yes', 'Forensic diff log'],
+          ['search_index_vector', 'TSVECTOR', 'Yes', 'Postgres FTS/trigram index'],
+          ['notification_rule_id', 'UUID', 'Yes', 'Event → Push/WA/SMS/Email toggle']
+        ],
+        automations: [
+          'Large export (>10k rows) → Async background job + download link',
+          'Nightly 20:00 IST → Management Daily Summary PDF email',
+          'Daily 02:00 IST → Backup job + dead-man-switch alert if missed >26h'
+        ],
+        edgeCases: [
+          'Even Super Admin DB user cannot delete/edit audit_logs rows.',
+          'Exports automatically log row count & actor IP (anti-leak control).',
+          'All timestamps normalized to Asia/Kolkata (IST) for daily tallies.'
+        ],
+        apis: [
+          ['GET', '/api/v1/dashboard/admin', 'Executive KPIs & time-series charts'],
+          ['GET', '/api/v1/search?q=...', 'Permission-scoped global search'],
+          ['POST', '/api/v1/reports/:key/export', 'XLSX / PDF export stream'],
+          ['GET', '/api/v1/admin/audit-logs', 'Immutable audit trail viewer']
+        ],
+        acceptance: [
+          'Global search matches all 7 keys in <200ms with PII masking for cross-team queries.',
+          'All 16 reports export accurately in both XLSX and PDF.',
+          'UPDATE/DELETE on audit_logs fails at database permission level.'
+        ]
+      }
+    ];
+
+    const USER_PORTALS = [
+      {
+        name: 'Admin', platform: 'Web Admin Panel & Dashboard', badge: 'Full Control', color: 'var(--primary)',
+        purpose: 'Central governance across brands, Builder approvals, dynamic Franchise plans, ₹10k MLM tree, dual commissions, finance & audits.',
+        screens: ['Executive Sales & Collection Dashboard', 'Multi-Brand Switcher (Investor Home’s / Arsh Realty / Arsh Infra)', 'Builder Listing Review & Approval Queue', 'Master Inventory, Plot Map Editor & Dynamic Cost Sheet', 'Lead CRM, Dedup & Auto-Assignment Rules', 'Booking Verification, Cancellations & Refunds', 'Payment Ledger, Demands, Cheque Bounce & Reconciliation', 'Hierarchy (L1 Pres→L10 SO), ₹10k Approvals & MLM Tree', 'Dual Commission Rules (L1–L6 Joining / L1–L10 Sale) & Payouts', 'Franchise Plans DB Manager (`franchise_plans`) & Settlement', 'All 16 Reports + Excel/PDF Exports', 'RBAC Permissions, 2FA, Audit Trail & Backups']
+      },
+      {
+        name: 'Agent', platform: 'Mobile App (Android + iOS) + Web Dashboard', badge: 'Field Sales + MLM', color: 'var(--success)',
+        purpose: 'High-speed sales tool plus self-growing recruitment portal with ₹10k joining link, L1–L10 downline tree & dual commission ledger.',
+        screens: ['My Dashboard (Leads, Visits, Bookings, Target %, Rank)', 'My Leads Inbox (10 Statuses + Follow-up Reminders)', 'One-Tap Click-to-Call + Notes + Recording Link', 'WhatsApp Quick Share (Brochure, Cost Sheet, Pin)', 'Site Visit Scheduler + GPS Check-In + Feedback', 'Live Plot Map & Stack Chart (Atomic Hold / Request)', 'Booking Request Form & Token Status', 'Referral Link / QR Invite & ₹10,000 Fee Status', 'MLM Downline Tree (L1–L10 Sub-Agents & Sales)', 'Dual Commission Ledger (Joining L1–L6 + Sale L1–L10)', 'Collateral Kit & Notifications']
+      },
+      {
+        name: 'Customer', platform: 'Web Portal (Mobile-Responsive)', badge: 'Self-Service', color: 'var(--navy)',
+        purpose: 'Transparent buyer experience from browsing live verified properties through online booking, payments, receipts & registry.',
+        screens: ['Verified Projects Catalog (Plots / Flats / Villas)', 'Project Detail (Map, Gallery, Brochure, RERA Docs)', 'Live Availability + Instant Cost Sheet', 'Online Booking & Token PG Checkout', 'My Purchased Bookings & Payment Schedule', 'Paid vs Outstanding & Overdue Summary', 'Receipts & Docs Vault (Allotment, Demand, Agreement)', 'KYC Uploads (Aadhaar / PAN / Proofs)', 'Assigned Agent Contact & Referral Submit']
+      },
+      {
+        name: 'Builder', platform: 'Dedicated Builder Web Portal', badge: 'Supply Side', color: 'var(--accent)',
+        purpose: 'Self-service supply portal for developers to upload & maintain Plots, Flats, and Villas pending Admin verification.',
+        screens: ['Builder Overview (Draft / Pending Review / Live)', 'Create / Edit Project (Location, Land Area, RERA)', 'Plots Uploader (Manual + Bulk CSV/Excel)', 'Flats Uploader (Towers, Floors, BHK, Areas)', 'Villas Uploader (Plot + Built-up Area)', 'Rate Card, PLC & Development Status', 'Images, Brochures, Title Docs & QPR Uploads', 'Admin Feedback & Unit Sales Progress']
+      },
+      {
+        name: 'Franchises', platform: 'Investor Web Portal', badge: 'Dynamic DB Plans · No Buy/Sell', color: 'var(--warning)',
+        purpose: 'Strictly isolated investor portal driven by `franchise_plans` (e.g., ₹10L/1yr→₹20L, ₹20L/4yr→₹50L, ₹50L/10yr→₹1Cr). Zero buy/sell access.',
+        screens: ['Investment Summary (Capital, Active Plan, Maturity)', 'Available Franchise Plans (DB-Driven Tiers)', 'Invested Plots Portfolio (Specs, Pin, Lock Status)', 'Dynamic Validity Countdown (1 / 4 / 10 Yr)', 'Renewal & Maturity History', 'Payout Ledger (TDS + Bank UTR)', 'Agreements & Receipts Vault (e-Sign PDFs)', '90 / 60 / 30 / 7 Day Maturity Alerts']
+      }
+    ];
+
+    const INTEGRATIONS_REF = [
+      ['WhatsApp Business API', 'Meta + Gupshup / AiSensy / Interakt', 'Core', '₹0.86 mktg / ₹0.115 utility / 1k free svc + BSP', '₹3,500 – ₹32,000/mo'],
+      ['SMS Gateway + TRAI DLT', 'Jio/Airtel DLT + MSG91 / Fast2SMS', 'Core', '₹5,900/yr DLT + ₹0.08–₹0.25/SMS', '₹800 – ₹7,500/mo'],
+      ['Cloud Calling / Telephony', 'Exotel / Knowlarity', 'Core', '₹9,999 (5mo)–₹49,499 (11mo) + mins', '₹2,800 – ₹24,000/mo'],
+      ['Google Maps Platform', 'Maps JS, Autocomplete, Geocoding', 'Core', '10k free/mo SKU; then $2.83–$7/1k', '₹0 – ₹6,500/mo'],
+      ['Cloud Hosting, DB & S3', 'AWS Mumbai / DigitalOcean', 'Core', 'Server + PostgreSQL + AES-256 Vault + Backup', '₹4,500 – ₹38,000/mo'],
+      ['Firebase FCM + Play Store', 'Google FCM + Play Console', 'Core', 'FCM ₹0 · Play Store $25 (~₹2,150) 1-time', '₹0/mo'],
+      ['Apple Developer Program', 'App Store (Agent iOS App)', 'Core', '$99/yr (~₹8,500/yr)', '~₹708/mo'],
+      ['Payment Gateway', 'Razorpay / Cashfree', 'Growth', '₹0 setup · 2% + 18% GST domestic std', '% per txn'],
+      ['Transactional Email', 'Amazon SES / Brevo / Resend', 'Growth', '~₹8.5 per 1,000 emails (SES)', '₹200 – ₹1,800/mo'],
+      ['Meta & Google Lead Ads', 'FB/IG/Google Webhooks', 'Growth', '₹0 API (ad spend sep.; optional Zapier)', '₹0 – ₹2,500/mo'],
+      ['Aadhaar e-Sign & e-Stamp', 'Leegality / Digio', 'Enterprise', '₹25/Aadhaar sign · ₹45/stamp + duty', '₹750 – ₹10,000/mo'],
+      ['Accounting Sync', 'Zoho Books API / Tally', 'Enterprise', '₹749–₹7,999/mo (annual Zoho)', '₹749 – ₹4,999/mo']
+    ];
+
+    const ROADMAP_PHASES = [
+      ['Phase 1', 'Requirements + UI/UX Prototypes', 'W1–W2', '2 wks'],
+      ['Phase 2', 'Auth, RBAC, Lead CRM & Auto-Assign', 'W3–W5', '3 wks'],
+      ['Phase 3', 'Multi-Asset Projects, Builder Approval & Plot Map', 'W5–W7', '3 wks'],
+      ['Phase 4', 'Booking, Payments, Ledger & PDF Engine', 'W7–W9', '3 wks'],
+      ['Phase 5', 'Hierarchy, ₹10k MLM Tree, Franchise Plans & Dual Comm.', 'W9–W11', '3 wks'],
+      ['Phase 6', 'Agent Mobile App (Android + iOS)', 'W11–W14', '4 wks'],
+      ['Phase 7', 'WA, SMS, Calling, Maps, PG & Ad APIs', 'W14–W16', '3 wks'],
+      ['Phase 8', 'QA, Race-Lock Load Test & Security Audit', 'W17–W18', '2 wks'],
+      ['Phase 9', 'Deploy, Handover, Training & Go-Live', 'W19–W20', '2 wks']
+    ];
+
+    const VENDOR_CHECKLIST = [
+      'Company Profile', 'Real Estate Projects Exp.', 'Live Product Demo', 'Proposed Tech Stack',
+      'Complete Feature List', 'Development Cost', 'Delivery Timeline', 'AMC Cost',
+      'Hosting Cost', 'API Cost', 'Mobile App Cost (iOS+Android)', 'Source Code Ownership',
+      'Data Ownership', 'Security Policy', 'Backup Policy', 'Payment Milestones',
+      'Warranty Period', 'Support SLA', 'Customization Cost', 'Client References'
+    ];
+
+    const JOINING_LEVELS = [
+      { l: 'L1', label: 'Direct Join', amt: 3000 },
+      { l: 'L2', label: 'Sub-Agent', amt: 2000 },
+      { l: 'L3', label: 'Depth 3', amt: 1000 },
+      { l: 'L4', label: 'Depth 4', amt: 800 },
+      { l: 'L5', label: 'Depth 5', amt: 500 },
+      { l: 'L6', label: 'Depth 6 (Cap)', amt: 200 }
+    ];
+
+    const SALE_LEVELS = [
+      { l: 'L1', pct: 8 }, { l: 'L2', pct: 5 }, { l: 'L3', pct: 3 }, { l: 'L4', pct: 2 },
+      { l: 'L5', pct: 1 }, { l: 'L6', pct: 0.5 }, { l: 'L7', pct: 0.25 }, { l: 'L8', pct: 0.25 },
+      { l: 'L9', pct: 0.25 }, { l: 'L10', pct: 0.25 }
+    ];
+
+    const FRANCHISE_SEED_PLANS = [
+      { name: 'Plan 1 · Short Term', invest: '₹10,00,000', term: '1 Year (365 days)', maturity: '₹20,00,000', multiple: '2.0×' },
+      { name: 'Plan 2 · Mid Term', invest: '₹20,00,000', term: '4 Years (1,460 days)', maturity: '₹50,00,000', multiple: '2.5×' },
+      { name: 'Plan 3 · Long Term', invest: '₹50,00,000', term: '10 Years (3,650 days)', maturity: '₹1,00,00,000', multiple: '2.0×' }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let activeView = 'overview';
+    let phaseFilter = 'ALL';
+    let searchQuery = '';
+    let dealCalcAmt = 1000000;
+    let qaChecked = {};
+    try { qaChecked = JSON.parse(localStorage.getItem('ih_prd_v3_qa') || '{}'); } catch {}
+
+    const fmtINR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+    function saveQA() { try { localStorage.setItem('ih_prd_v3_qa', JSON.stringify(qaChecked)); } catch {} updateQAProgress(); }
+    function updateQAProgress() {
+      let total = 0, done = 0;
+      MODULES.forEach(m => m.acceptance.forEach((_, i) => { total++; if (qaChecked[m.id + '_' + i]) done++; }));
+      document.getElementById('qa-progress-label').textContent = done + ' / ' + total;
+      document.getElementById('qa-progress-bar').style.width = (total ? Math.round((done / total) * 100) : 0) + '%';
+    }
+    function matchesFilter(m) {
+      if (phaseFilter !== 'ALL' && m.phase !== phaseFilter) return false;
+      if (!searchQuery.trim()) return true;
+      return JSON.stringify(m).toLowerCase().includes(searchQuery.toLowerCase());
+    }
+    function phaseBadge(p) {
+      return p === 'MVP'
+        ? '<span class="px-2 py-0.5 rounded font-mono-spec text-xs font-semibold" style="background: var(--primary-soft); color: var(--primary);">MVP</span>'
+        : '<span class="px-2 py-0.5 rounded font-mono-spec text-xs font-semibold" style="background: var(--success-soft); color: var(--success);">GROWTH</span>';
+    }
+
+    // =========================================================================
+    // SIDEBAR
+    // =========================================================================
+    function renderSidebar() {
+      const filtered = MODULES.filter(matchesFilter);
+      document.getElementById('visible-mod-count').textContent = filtered.length;
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const on = btn.dataset.view === activeView;
+        btn.style.background = on ? 'var(--primary)' : 'transparent';
+        btn.style.color = on ? 'var(--primary-ink)' : 'var(--ink)';
+      });
+      const wrap = document.getElementById('sidebar-modules');
+      wrap.innerHTML = filtered.map(m => {
+        const on = activeView === m.id;
+        return '<button data-mod="' + m.id + '" class="mod-nav-btn w-full text-left px-2.5 py-2 rounded-lg text-xs transition-colors flex items-center justify-between gap-2" style="background:' + (on ? 'var(--primary)' : 'transparent') + '; color:' + (on ? 'var(--primary-ink)' : 'var(--ink)') + ';">'
+          + '<span class="truncate"><span class="font-mono-spec opacity-75 mr-1">' + m.id.replace('MOD-','') + '</span>' + m.title + '</span>'
+          + '<span class="font-mono-spec text-xs shrink-0 opacity-75">' + (m.phase === 'MVP' ? 'M' : 'G') + '</span></button>';
+      }).join('') || '<div class="px-2 py-3 text-xs" style="color: var(--ink-faint);">No matches</div>';
+      wrap.querySelectorAll('.mod-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => { activeView = btn.dataset.mod; closeMobileSidebar(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      });
+    }
+
+    // =========================================================================
+    // REUSABLE SECTION RENDERERS (Used BOTH interactively AND in Full PDF!)
+    // =========================================================================
+    function buildOverviewHTML(forPrint = false) {
+      const totalFields = MODULES.reduce((a, m) => a + m.fields.length, 0);
+      const totalAPIs = MODULES.reduce((a, m) => a + m.apis.length, 0);
+      const totalAC = MODULES.reduce((a, m) => a + m.acceptance.length, 0);
+      const totalSubs = MODULES.reduce((a, m) => a + m.subFeatures.length, 0);
+      const list = forPrint ? MODULES : MODULES.filter(matchesFilter);
+
+      return `
+        <div class="spec-card rounded-2xl border p-6 sm:p-8 paper-grid ${forPrint ? '' : 'enter-up'}" style="background: var(--surface); border-color: var(--border); box-shadow: var(--shadow);">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="space-y-3 max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono-spec uppercase tracking-wider" style="background: var(--surface-alt); border-color: var(--border); color: var(--accent);">
+                <span class="w-2 h-2 rounded-full pulse-dot" style="background: var(--success);"></span>
+                Consolidated PRD v3.0 · Deduplicated Spec
+              </div>
+              <h1 class="font-serif-display text-3xl sm:text-5xl font-bold leading-tight">Investor Home’s<br/>Real Estate ERP + CRM</h1>
+              <p class="text-sm sm:text-base leading-relaxed" style="color: var(--ink-muted);">
+                Unified single-source-of-truth specification merging all overlaps into <strong>14 clean modules</strong> across <strong>Builder → Admin → Franchise (DB Plans) → Agent (Android+iOS + ₹10k MLM Tree) → Customer</strong>, with exact dual commission waterfalls.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 shrink-0 lg:w-[390px]">
+              ${[[MODULES.length,'Clean Modules'],[totalSubs,'Sub-Features'],[totalFields,'DB Fields'],[totalAPIs,'API Endpoints'],[totalAC,'QA Checks'],['12','3rd-Party APIs']]
+                .map(([n,l]) => `<div class="rounded-xl border p-3" style="background: var(--bg); border-color: var(--border);"><div class="font-mono-spec text-2xl font-bold" style="color: var(--primary);">${n}</div><div class="text-xs" style="color: var(--ink-muted);">${l}</div></div>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-card rounded-2xl border p-5 sm:p-6 space-y-3" style="background: var(--surface); border-color: var(--border);">
+          <div class="text-xs font-mono-spec uppercase tracking-wider" style="color: var(--accent);">Consolidation Log (Duplicates Eliminated)</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl border" style="background: var(--bg); border-color: var(--border);">
+              <strong>Hierarchy + ₹10k Joining + MLM Tree → <code>MOD-11</code></strong>
+              <div class="mt-1" style="color: var(--ink-muted);">Merged previous MOD-11 &amp; MOD-16 so <code>sponsor_id</code>, <code>tree_path</code>, <code>hierarchy_rank</code> &amp; cycle checks live in one place.</div>
+            </div>
+            <div class="p-3 rounded-xl border" style="background: var(--bg); border-color: var(--border);">
+              <strong>Reports + Search + Audit + Governance → <code>MOD-14</code></strong>
+              <div class="mt-1" style="color: var(--ink-muted);">Merged previous MOD-14 &amp; MOD-15 to eliminate repeated notification, export-audit &amp; security clauses.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-card rounded-2xl border p-5 sm:p-6 space-y-3" style="background: var(--surface); border-color: var(--border);">
+          <h2 class="font-serif-display text-2xl font-bold">Ecosystem Architecture Map</h2>
+          <div class="overflow-x-auto">
+            <svg viewBox="0 0 1060 220" class="w-full min-w-[780px] h-auto">
+              <defs>
+                <marker id="ecoA${forPrint ? 'p' : ''}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style="fill: var(--primary);"/></marker>
+                <marker id="ecoB${forPrint ? 'p' : ''}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" style="fill: var(--accent);"/></marker>
+              </defs>
+              <path d="M192 78L244 78" fill="none" stroke-width="2.2" class="anim-arrow" style="stroke: var(--primary);" marker-end="url(#ecoA${forPrint ? 'p' : ''})"/>
+              <path d="M434 78L486 78" fill="none" stroke-width="2.2" class="anim-arrow" style="stroke: var(--primary);" marker-end="url(#ecoA${forPrint ? 'p' : ''})"/>
+              <path d="M676 78L728 78" fill="none" stroke-width="2.2" class="anim-arrow" style="stroke: var(--primary);" marker-end="url(#ecoA${forPrint ? 'p' : ''})"/>
+              <path d="M339 116L339 152L460 152" fill="none" stroke-width="2" class="anim-arrow-slow" style="stroke: var(--accent);" marker-end="url(#ecoB${forPrint ? 'p' : ''})"/>
+              <rect x="12" y="38" width="180" height="78" rx="12" stroke-width="1.8" style="fill: var(--bg); stroke: var(--accent);"/>
+              <text x="26" y="62" font-size="12" font-family="ui-monospace, monospace" style="fill: var(--accent);">SUPPLY</text>
+              <text x="26" y="84" font-size="14" font-weight="700" style="fill: var(--ink);">Builder Portal</text>
+              <text x="26" y="103" font-size="12" style="fill: var(--ink-muted);">Plots · Flats · Villas</text>
+              <rect x="246" y="38" width="188" height="78" rx="12" stroke-width="2" style="fill: var(--primary); stroke: var(--primary);"/>
+              <text x="262" y="62" font-size="12" font-family="ui-monospace, monospace" style="fill: var(--primary-ink); opacity:0.85;">GOVERNANCE</text>
+              <text x="262" y="84" font-size="14" font-weight="700" style="fill: var(--primary-ink);">Admin Web Panel</text>
+              <text x="262" y="103" font-size="12" style="fill: var(--primary-ink); opacity:0.9;">Approve · Plans · Payout</text>
+              <rect x="488" y="38" width="188" height="78" rx="12" stroke-width="1.8" style="fill: var(--bg); stroke: var(--success);"/>
+              <text x="504" y="62" font-size="12" font-family="ui-monospace, monospace" style="fill: var(--success);">DISTRIBUTION</text>
+              <text x="504" y="84" font-size="14" font-weight="700" style="fill: var(--ink);">Agent (Android+iOS)</text>
+              <text x="504" y="103" font-size="12" style="fill: var(--ink-muted);">L1→L10 · ₹10k MLM</text>
+              <rect x="730" y="38" width="210" height="78" rx="12" stroke-width="1.8" style="fill: var(--bg); stroke: var(--navy);"/>
+              <text x="746" y="62" font-size="12" font-family="ui-monospace, monospace" style="fill: var(--navy);">DEMAND</text>
+              <text x="746" y="84" font-size="14" font-weight="700" style="fill: var(--ink);">Customer Portal</text>
+              <text x="746" y="103" font-size="12" style="fill: var(--ink-muted);">Browse · Buy · Receipts</text>
+              <rect x="462" y="128" width="290" height="50" rx="10" stroke-width="1.8" style="fill: var(--warning-soft); stroke: var(--warning);"/>
+              <text x="607" y="150" text-anchor="middle" font-size="13" font-weight="700" style="fill: var(--ink);">Franchise (Dynamic DB Plans)</text>
+              <text x="607" y="168" text-anchor="middle" font-size="12" style="fill: var(--warning);">No Buy/Sell · 1/4/10-Yr Plot Lock</text>
+            </svg>
+          </div>
+        </div>
+
+        ${forPrint ? '' : `
+          <div class="space-y-3">
+            <h2 class="font-serif-display text-2xl font-bold">Module Directory (${list.length})</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+              ${list.map(m => `
+                <button data-open-mod="${m.id}" class="open-mod-card spec-card text-left rounded-xl border p-4 space-y-2 transition-all hover:-translate-y-0.5" style="background: var(--surface); border-color: var(--border);">
+                  <div class="flex items-center justify-between gap-2"><span class="font-mono-spec text-xs font-bold" style="color: var(--accent);">${m.id}</span>${phaseBadge(m.phase)}</div>
+                  <h3 class="font-serif-display text-lg font-bold leading-snug">${m.title}</h3>
+                  <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">${m.tagline}</p>
+                  <div class="pt-2 border-t flex justify-between text-xs font-mono-spec" style="border-color: var(--border-soft); color: var(--ink-faint);">
+                    <span>${m.fields.length} fields · ${m.apis.length} APIs</span><span style="color: var(--primary);">Inspect →</span>
+                  </div>
+                </button>`).join('')}
+            </div>
+          </div>`}
+      `;
+    }
+
+    function buildPortalsHTML() {
+      return `
+        <div class="space-y-2">
+          <div class="text-xs font-mono-spec uppercase tracking-wider" style="color: var(--accent);">00B · User Experience Architecture</div>
+          <h1 class="font-serif-display text-3xl font-bold">5 User Portals — Complete Screen Inventory</h1>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          ${USER_PORTALS.map(p => `
+            <div class="spec-card rounded-2xl border p-5 space-y-3" style="background: var(--surface); border-color: var(--border); border-top: 4px solid ${p.color};">
+              <div class="flex items-start justify-between gap-2">
+                <div><h2 class="font-serif-display text-xl font-bold">${p.name}</h2><div class="text-xs font-mono-spec" style="color: var(--ink-muted);">${p.platform}</div></div>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0" style="background: var(--surface-alt); color: ${p.color}; border: 1px solid var(--border);">${p.badge}</span>
+              </div>
+              <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">${p.purpose}</p>
+              <ul class="space-y-1 text-xs pt-2 border-t" style="border-color: var(--border-soft);">
+                ${p.screens.map((s,i) => `<li class="flex gap-2"><span class="font-mono-spec shrink-0" style="color:${p.color};">${String(i+1).padStart(2,'0')}</span><span>${s}</span></li>`).join('')}
+              </ul>
+            </div>`).join('')}
+        </div>
+      `;
+    }
+
+    function buildFlowsHTML(forPrint = false) {
+      return `
+        <div class="space-y-2">
+          <div class="text-xs font-mono-spec uppercase tracking-wider" style="color: var(--accent);">00C · Waterfalls, State Machines &amp; DB Plans</div>
+          <h1 class="font-serif-display text-3xl font-bold">Dual Commission Waterfalls &amp; Franchise Plans</h1>
+        </div>
+
+        <!-- Dual Commission Tables -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="spec-card rounded-2xl border p-5 space-y-3" style="background: var(--surface); border-color: var(--border);">
+            <div class="flex items-center justify-between"><h2 class="font-serif-display text-xl font-bold">A. Joining Bonus (₹10,000 Fee)</h2><span class="font-mono-spec text-xs font-semibold px-2 py-0.5 rounded" style="background: var(--accent-soft); color: var(--accent);">Stops after L6</span></div>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center font-mono-spec text-xs">
+              ${JOINING_LEVELS.map(x => `<div class="p-2.5 rounded-lg border" style="background: var(--bg); border-color: var(--border);"><div style="color: var(--ink-faint);">${x.l}</div><div class="font-bold mt-0.5">${fmtINR(x.amt)}</div></div>`).join('')}
+            </div>
+            <div class="text-xs" style="color: var(--ink-muted);">Total distributed: <strong>₹7,500</strong> · Company share: <strong>₹2,500</strong> · <strong>L7+: ₹0</strong></div>
+          </div>
+
+          <div class="spec-card rounded-2xl border p-5 space-y-3" style="background: var(--surface); border-color: var(--border);">
+            <div class="flex items-center justify-between"><h2 class="font-serif-display text-xl font-bold">B. Sale Commission (% of Deal)</h2><span class="font-mono-spec text-xs font-semibold px-2 py-0.5 rounded" style="background: var(--primary-soft); color: var(--primary);">Stops after L10</span></div>
+            <div class="grid grid-cols-5 gap-1.5 text-center font-mono-spec text-xs">
+              ${SALE_LEVELS.map(x => `<div class="p-2 rounded-lg border" style="background: var(--bg); border-color: var(--border);"><div style="color: var(--ink-faint);">${x.l}</div><div class="font-bold">${x.pct}%</div></div>`).join('')}
+            </div>
+            <div class="text-xs" style="color: var(--ink-muted);">Max total payout: <strong>20.5%</strong> of deal amount · <strong>L11+: 0%</strong></div>
+          </div>
+        </div>
+
+        ${forPrint ? '' : `
+          <div class="spec-card rounded-2xl border p-5 space-y-3" style="background: var(--surface); border-color: var(--border);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-serif-display text-lg font-bold">Interactive Property Sale Commission Simulator</h2>
+              <div class="flex items-center gap-2 text-xs">
+                <label class="font-mono-spec" style="color: var(--ink-muted);">Deal Amount (₹):</label>
+                <input id="deal-calc-input" type="number" step="50000" min="100000" value="${dealCalcAmt}" class="w-36 px-2.5 py-1.5 rounded-lg border font-mono-spec font-semibold" style="background: var(--bg); border-color: var(--border); color: var(--ink);" />
+              </div>
+            </div>
+            <div id="deal-calc-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs font-mono-spec"></div>
+            <div id="deal-calc-total" class="text-xs pt-1" style="color: var(--ink-muted);"></div>
+          </div>`}
+
+        <!-- Dynamic Franchise Plans Table -->
+        <div class="spec-card rounded-2xl border p-5 space-y-3" style="background: var(--surface); border-color: var(--border);">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h2 class="font-serif-display text-xl font-bold">C. Seeded <code>franchise_plans</code> Database Table (Admin CRUD)</h2>
+            <span class="text-xs font-mono-spec px-2 py-0.5 rounded" style="background: var(--warning-soft); color: var(--warning);">Snapshot Frozen on Signup</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[560px] text-xs border-collapse">
+              <thead><tr class="border-b text-left font-mono-spec uppercase" style="background: var(--surface-alt); border-color: var(--border); color: var(--ink-muted);">
+                <th class="p-2.5">Plan Name</th><th class="p-2.5">Investment</th><th class="p-2.5">Duration</th><th class="p-2.5">Maturity Return</th><th class="p-2.5 text-right">Multiple</th>
+              </tr></thead>
+              <tbody class="divide-y" style="border-color: var(--border-soft);">
+                ${FRANCHISE_SEED_PLANS.map(pl => `<tr><td class="p-2.5 font-semibold">${pl.name}</td><td class="p-2.5 font-mono-spec">${pl.invest}</td><td class="p-2.5">${pl.term}</td><td class="p-2.5 font-mono-spec font-bold" style="color: var(--success);">${pl.maturity}</td><td class="p-2.5 text-right font-mono-spec">${pl.multiple}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildIntegrationsHTML() {
+      return `
+        <div class="space-y-2">
+          <div class="text-xs font-mono-spec uppercase tracking-wider" style="color: var(--accent);">00D · External Dependencies</div>
+          <h1 class="font-serif-display text-3xl font-bold">12 Third-Party Integrations &amp; Cost Reference</h1>
+          <p class="text-xs" style="color: var(--ink-muted);">All accounts registered under <strong>Investor Home’s</strong> name (2025–2026 indicative India pricing, excl. 18% GST except DLT ₹5,900 incl. GST).</p>
+        </div>
+        <div class="spec-card rounded-2xl border overflow-hidden" style="background: var(--surface); border-color: var(--border);">
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[700px] text-xs border-collapse">
+              <thead><tr class="border-b text-left font-mono-spec uppercase" style="background: var(--surface-alt); border-color: var(--border); color: var(--ink-muted);">
+                <th class="p-3">#</th><th class="p-3">Integration</th><th class="p-3">Providers</th><th class="p-3">Tier</th><th class="p-3">Pricing Basis</th><th class="p-3 text-right">Est. Monthly</th>
+              </tr></thead>
+              <tbody class="divide-y" style="border-color: var(--border-soft);">
+                ${INTEGRATIONS_REF.map((r,i) => `<tr><td class="p-3 font-mono-spec" style="color: var(--ink-faint);">${String(i+1).padStart(2,'0')}</td><td class="p-3 font-semibold">${r[0]}</td><td class="p-3" style="color: var(--ink-muted);">${r[1]}</td><td class="p-3 font-mono-spec">${r[2]}</td><td class="p-3" style="color: var(--ink-muted);">${r[3]}</td><td class="p-3 text-right font-mono-spec font-semibold">${r[4]}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildRoadmapHTML() {
+      return `
+        <div class="space-y-2">
+          <div class="text-xs font-mono-spec uppercase tracking-wider" style="color: var(--accent);">00E · Execution &amp; Vendor Governance</div>
+          <h1 class="font-serif-display text-3xl font-bold">9-Phase Delivery Roadmap &amp; 20-Point Vendor Checklist</h1>
+        </div>
+        <div class="spec-card rounded-2xl border p-5 space-y-2.5" style="background: var(--surface); border-color: var(--border);">
+          <h2 class="font-serif-display text-xl font-bold">Milestone Schedule (~20 Weeks Indicative)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[540px] text-xs border-collapse">
+              <thead><tr class="border-b text-left font-mono-spec uppercase" style="background: var(--surface-alt); border-color: var(--border); color: var(--ink-muted);">
+                <th class="p-2.5">Phase</th><th class="p-2.5">Deliverable</th><th class="p-2.5">Window</th><th class="p-2.5 text-right">Duration</th>
+              </tr></thead>
+              <tbody class="divide-y" style="border-color: var(--border-soft);">
+                ${ROADMAP_PHASES.map(p => `<tr><td class="p-2.5 font-mono-spec font-bold" style="color: var(--primary);">${p[0]}</td><td class="p-2.5">${p[1]}</td><td class="p-2.5 font-mono-spec">${p[2]}</td><td class="p-2.5 text-right font-mono-spec">${p[3]}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="spec-card rounded-2xl border p-5 space-y-3" style="background: var(--surface); border-color: var(--border);">
+          <h2 class="font-serif-display text-xl font-bold">20-Point Mandatory Vendor Quotation Checklist</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+            ${VENDOR_CHECKLIST.map((it, i) => `<div class="p-2.5 rounded-lg border flex gap-2" style="background: var(--bg); border-color: var(--border);"><span class="font-mono-spec" style="color: var(--accent);">${String(i+1).padStart(2,'0')}</span><span>${it}</span></div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildModuleHTML(m, forPrint = false) {
+      const done = m.acceptance.filter((_,i) => qaChecked[m.id + '_' + i]).length;
+      const idx = MODULES.findIndex(x => x.id === m.id);
+      const prevM = idx > 0 ? MODULES[idx-1] : null;
+      const nextM = idx < MODULES.length - 1 ? MODULES[idx+1] : null;
+
+      return `
+        <div class="space-y-4 ${forPrint ? '' : 'enter-up'}">
+          <div class="spec-card rounded-2xl border p-5 sm:p-6 space-y-2.5 paper-grid" style="background: var(--surface); border-color: var(--border);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono-spec text-xs font-bold px-2.5 py-0.5 rounded" style="background: var(--accent-soft); color: var(--accent);">${m.id}</span>
+                ${phaseBadge(m.phase)}
+                <span class="font-mono-spec text-xs" style="color: var(--ink-muted);">${m.reqRef}</span>
+              </div>
+              <span class="font-mono-spec text-xs" style="color: var(--success);">QA: ${done}/${m.acceptance.length}</span>
+            </div>
+            <h1 class="font-serif-display text-2xl sm:text-3xl font-bold">${m.title}</h1>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--ink-muted);">${m.summary}</p>
+            <div class="flex flex-wrap gap-1.5 pt-1">${m.roles.map(r => `<span class="px-2 py-0.5 rounded-full border text-xs" style="background: var(--bg); border-color: var(--border);">${r}</span>`).join('')}</div>
+          </div>
+
+          <div class="spec-card rounded-2xl border p-5 space-y-2.5" style="background: var(--surface); border-color: var(--border);">
+            <h2 class="font-serif-display text-lg font-bold">1. Sub-Features &amp; Functional Rules (${m.subFeatures.length})</h2>
+            <div class="space-y-2">
+              ${m.subFeatures.map((sf,i) => `
+                <details class="mod-detail-acc rounded-xl border overflow-hidden" ${(forPrint || i < 2) ? 'open' : ''} style="border-color: var(--border); background: var(--bg);">
+                  <summary class="px-3.5 py-2.5 cursor-pointer flex items-center justify-between gap-2 text-xs font-semibold">
+                    <span><span class="chev inline-block mr-1.5" style="color: var(--accent);">▸</span>${sf.name}</span>
+                    <span class="font-mono-spec" style="color: var(--ink-faint);">FR-${String(i+1).padStart(2,'0')}</span>
+                  </summary>
+                  <div class="px-3.5 pb-3 pt-1 text-xs leading-relaxed border-t" style="border-color: var(--border-soft); color: var(--ink-muted);">${sf.desc}</div>
+                </details>`).join('')}
+            </div>
+          </div>
+
+          <div class="spec-card rounded-2xl border p-5 space-y-2.5" style="background: var(--surface); border-color: var(--border);">
+            <h2 class="font-serif-display text-lg font-bold">2. Data Model &amp; Validation Schema (${m.fields.length} Fields)</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[600px] text-xs border-collapse">
+                <thead><tr class="border-b text-left font-mono-spec uppercase" style="background: var(--surface-alt); border-color: var(--border); color: var(--ink-muted);">
+                  <th class="p-2">Field</th><th class="p-2">Type</th><th class="p-2">Req.</th><th class="p-2">Validation / Purpose</th>
+                </tr></thead>
+                <tbody class="divide-y" style="border-color: var(--border-soft);">
+                  ${m.fields.map(f => `<tr><td class="p-2 font-mono-spec font-semibold" style="color: var(--primary);">${f[0]}</td><td class="p-2 font-mono-spec" style="color: var(--ink-muted);">${f[1]}</td><td class="p-2 font-mono-spec">${f[2]}</td><td class="p-2" style="color: var(--ink-muted);">${f[3]}</td></tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="spec-card rounded-2xl border p-4 space-y-2" style="background: var(--surface); border-color: var(--border);">
+              <h2 class="font-serif-display text-lg font-bold">3. Automations &amp; Triggers</h2>
+              <ul class="space-y-1.5 text-xs">${m.automations.map(a => `<li class="p-2 rounded border-l-4" style="background: var(--success-soft); border-color: var(--success);">${a}</li>`).join('')}</ul>
+            </div>
+            <div class="spec-card rounded-2xl border p-4 space-y-2" style="background: var(--surface); border-color: var(--border);">
+              <h2 class="font-serif-display text-lg font-bold">4. Edge Cases &amp; Guardrails</h2>
+              <ul class="space-y-1.5 text-xs">${m.edgeCases.map(ec => `<li class="p-2 rounded border-l-4" style="background: var(--warning-soft); border-color: var(--warning);">${ec}</li>`).join('')}</ul>
+            </div>
+          </div>
+
+          <div class="spec-card rounded-2xl border p-5 space-y-2" style="background: var(--surface); border-color: var(--border);">
+            <h2 class="font-serif-display text-lg font-bold">5. API Endpoints</h2>
+            <div class="space-y-1.5">
+              ${m.apis.map(([method,path,desc]) => `<div class="flex flex-col sm:flex-row sm:items-center gap-2 p-2 rounded-lg border text-xs" style="background: var(--code-bg); border-color: var(--border);"><span class="font-mono-spec font-bold px-2 py-0.5 rounded w-fit shrink-0" style="background: var(--primary); color: var(--primary-ink);">${method}</span><code class="font-mono-spec font-semibold break-all">${path}</code><span class="sm:ml-auto" style="color: var(--ink-muted);">${desc}</span></div>`).join('')}
+            </div>
+          </div>
+
+          <div class="spec-card rounded-2xl border p-5 space-y-2" style="background: var(--surface); border-color: var(--border);">
+            <h2 class="font-serif-display text-lg font-bold">6. Acceptance Criteria (QA Sign-Off)</h2>
+            <div class="space-y-1.5">
+              ${m.acceptance.map((ac,i) => {
+                const key = m.id + '_' + i; const ck = !!qaChecked[key];
+                return `<label class="flex items-start gap-2.5 p-2.5 rounded-xl border text-xs ${forPrint ? '' : 'cursor-pointer'}" style="background:${ck ? 'var(--success-soft)' : 'var(--bg)'}; border-color:${ck ? 'var(--success)' : 'var(--border)'};">`
+                  + `<input type="checkbox" class="qa-chk w-4 h-4 mt-0.5 shrink-0 accent-[#1D7A55]" data-key="${key}" ${ck ? 'checked' : ''} ${forPrint ? 'disabled' : ''}/>`
+                  + `<span class="${ck && !forPrint ? 'line-through opacity-80' : ''}">${ac}</span></label>`;
+              }).join('')}
+            </div>
+          </div>
+
+          ${forPrint ? '' : `<div class="no-print flex flex-wrap justify-between gap-3 pt-1">
+            ${prevM ? `<button data-jump="${prevM.id}" class="jump-btn px-4 py-2 rounded-xl border text-xs font-semibold" style="background: var(--surface); border-color: var(--border);">← ${prevM.id}</button>` : '<div></div>'}
+            ${nextM ? `<button data-jump="${nextM.id}" class="jump-btn px-4 py-2 rounded-xl text-xs font-semibold" style="background: var(--primary); color: var(--primary-ink);">${nextM.id}: ${nextM.title} →</button>` : ''}
+          </div>`}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // LIVE DEAL CALCULATOR (Inside 00C Flows)
+    // =========================================================================
+    function updateDealCalc() {
+      const grid = document.getElementById('deal-calc-grid');
+      const tot = document.getElementById('deal-calc-total');
+      if (!grid || !tot) return;
+      let sum = 0;
+      grid.innerHTML = SALE_LEVELS.map(x => {
+        const rs = (dealCalcAmt * x.pct) / 100;
+        sum += rs;
+        return `<div class="p-2 rounded-lg border text-center" style="background: var(--bg); border-color: var(--border);">
+          <div style="color: var(--ink-faint);">${x.l} · ${x.pct}%</div>
+          <div class="font-bold mt-0.5" style="color: var(--primary);">${fmtINR(rs)}</div>
+        </div>`;
+      }).join('');
+      tot.innerHTML = 'Deal Value: <strong>' + fmtINR(dealCalcAmt) + '</strong> · Total 10-Level Payout (20.5%): <strong style="color: var(--accent);">' + fmtINR(sum) + '</strong> · L11+: <strong>₹0</strong>';
+    }
+
+    // =========================================================================
+    // FULL COMPLETE SPEC PDF GENERATOR (Renders ALL sections + ALL 14 Modules!)
+    // =========================================================================
+    function downloadCompletePDF() {
+      const book = document.getElementById('print-book');
+      const today = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const toc = [
+        ['00', 'Executive Overview & Consolidation Log'],
+        ['00B', '5 User Portals — Complete Screen Inventory'],
+        ['00C', 'Dual Commission Waterfalls & Franchise Plans DB'],
+        ['00D', '12 Third-Party Integrations & Cost Reference'],
+        ['00E', '9-Phase Roadmap & 20-Point Vendor Checklist'],
+        ...MODULES.map(m => [m.id, m.title + ' (' + m.phase + ')'])
+      ];
+
+      book.innerHTML = `
+        <div class="space-y-8 p-4" style="min-height: 92vh; display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="space-y-4 pt-10">
+            <div class="text-xs font-mono-spec uppercase tracking-widest" style="color: #B4532A;">Complete Product Requirements Document · v3.0</div>
+            <h1 class="font-serif-display text-5xl font-bold leading-tight">Investor Home’s</h1>
+            <h2 class="text-2xl" style="color: #4A5451;">Real Estate ERP + CRM + MLM + Franchise Management System</h2>
+            <p class="text-sm italic" style="color: #6D7774;">“One Platform. Complete Real Estate Business Management.”</p>
+          </div>
+          <div class="border-t pt-6 space-y-2">
+            <div class="text-xs font-mono-spec uppercase font-bold" style="color: #16404D;">Table of Contents</div>
+            <div class="grid grid-cols-2 gap-x-8 gap-y-1 text-xs">
+              ${toc.map(([id, title]) => `<div class="flex gap-2 border-b pb-1" style="border-color:#E5E1D9;"><span class="font-mono-spec font-bold shrink-0" style="color:#B4532A;">${id}</span><span>${title}</span></div>`).join('')}
+            </div>
+          </div>
+          <div class="border-t pt-4 flex justify-between text-xs" style="color: #6D7774;">
+            <span>Prepared for: Investor Home’s Management &amp; Development Vendors</span>
+            <span>Generated: ${today}</span>
+          </div>
+        </div>
+        <div class="pdf-page-break space-y-5">${buildOverviewHTML(true)}</div>
+        <div class="pdf-page-break space-y-5">${buildPortalsHTML()}</div>
+        <div class="pdf-page-break space-y-5">${buildFlowsHTML(true)}</div>
+        <div class="pdf-page-break space-y-5">${buildIntegrationsHTML()}</div>
+        <div class="pdf-page-break space-y-5">${buildRoadmapHTML()}</div>
+        ${MODULES.map(m => `<div class="pdf-page-break">${buildModuleHTML(m, true)}</div>`).join('')}
+      `;
+
+      document.body.classList.add('printing-full');
+      const cleanup = () => {
+        document.body.classList.remove('printing-full');
+        book.innerHTML = '';
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      setTimeout(() => window.print(), 180);
+    }
+
+    // =========================================================================
+    // MAIN RENDER & EVENT WIRING
+    // =========================================================================
+    function render() {
+      renderSidebar();
+      const content = document.getElementById('content');
+      const bc = document.getElementById('breadcrumb');
+
+      if (activeView === 'overview') { bc.textContent = '00 · Executive Overview (Consolidated v3.0)'; content.innerHTML = buildOverviewHTML(false); }
+      else if (activeView === 'portals') { bc.textContent = '00B · 5 User Portals & Screen Inventory'; content.innerHTML = buildPortalsHTML(); }
+      else if (activeView === 'flows') { bc.textContent = '00C · Dual Commission Waterfalls & Franchise Plans'; content.innerHTML = buildFlowsHTML(false); updateDealCalc(); const di = document.getElementById('deal-calc-input'); if (di) di.addEventListener('input', e => { dealCalcAmt = Math.max(0, Number(e.target.value) || 0); updateDealCalc(); }); }
+      else if (activeView === 'integrations') { bc.textContent = '00D · 12 Third-Party Integrations & Costs'; content.innerHTML = buildIntegrationsHTML(); }
+      else if (activeView === 'roadmap') { bc.textContent = '00E · 9-Phase Roadmap & 20-Point Checklist'; content.innerHTML = buildRoadmapHTML(); }
+      else {
+        const mod = MODULES.find(m => m.id === activeView) || MODULES[0];
+        bc.textContent = mod.id + ' · ' + mod.title;
+        content.innerHTML = buildModuleHTML(mod, false);
+      }
+
+      content.querySelectorAll('.open-mod-card').forEach(b => b.addEventListener('click', () => { activeView = b.dataset.openMod; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+      content.querySelectorAll('.jump-btn').forEach(b => b.addEventListener('click', () => { activeView = b.dataset.jump; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+      content.querySelectorAll('.qa-chk').forEach(inp => inp.addEventListener('change', e => { qaChecked[e.target.dataset.key] = e.target.checked; saveQA(); render(); }));
+      updateQAProgress();
+    }
+
+    document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => { activeView = b.dataset.view; closeMobileSidebar(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+    document.getElementById('global-search').addEventListener('input', e => { searchQuery = e.target.value; renderSidebar(); if (activeView === 'overview') render(); });
+    document.querySelectorAll('.phase-pill').forEach(pill => pill.addEventListener('click', () => {
+      phaseFilter = pill.dataset.phase;
+      document.querySelectorAll('.phase-pill').forEach(p => {
+        const on = p.dataset.phase === phaseFilter;
+        p.style.background = on ? 'var(--primary)' : 'var(--surface)';
+        p.style.color = on ? 'var(--primary-ink)' : 'var(--ink-muted)';
+        p.style.borderColor = on ? 'var(--primary)' : 'var(--border)';
+      });
+      renderSidebar();
+      if (activeView === 'overview') render();
+    }));
+
+    let allExpanded = false;
+    document.getElementById('expand-all-btn').addEventListener('click', () => {
+      const accs = document.querySelectorAll('.mod-detail-acc');
+      if (!accs.length) return;
+      allExpanded = !allExpanded;
+      accs.forEach(a => a.open = allExpanded);
+      document.getElementById('expand-all-btn').textContent = allExpanded ? 'Collapse All' : 'Expand All';
+    });
+
+    const themeBtn = document.getElementById('theme-toggle');
+    themeBtn.addEventListener('click', () => {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      html.setAttribute('data-theme', next);
+      themeBtn.textContent = next === 'light' ? '☾ Dark' : '☀ Light';
+    });
+
+    document.getElementById('print-current-btn').addEventListener('click', () => window.print());
+    document.getElementById('download-full-pdf-btn').addEventListener('click', downloadCompletePDF);
+    document.getElementById('sidebar-pdf-btn').addEventListener('click', downloadCompletePDF);
+
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    function openMobileSidebar() { sidebar.classList.remove('-translate-x-full'); backdrop.classList.add('open'); }
+    function closeMobileSidebar() { sidebar.classList.add('-translate-x-full'); backdrop.classList.remove('open'); }
+    document.getElementById('open-sidebar-btn').addEventListener('click', openMobileSidebar);
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
+    backdrop.addEventListener('click', closeMobileSidebar);
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investor Home's — Real Estate ERP + CRM Blueprint</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Standalone Browser Theme Tokens (Light Drafting Paper + Auto Dark Mode) */
+    :root {
+      --background: #F6F4EF;
+      --content: #FFFFFF;
+      --card: #FFFFFF;
+      --sidebar: #EFECE5;
+      --card-border: #E8E3D9;
+      --border: #D4CEC2;
+      --foreground: #1C2321;
+      --muted-foreground: #5C6561;
+      --placeholder: #8A928E;
+      --code-foreground: #0F4C5C;
+      --primary: #0F4C5C;
+      --primary-foreground: #FFFFFF;
+      --secondary: #EAE6DC;
+      --secondary-foreground: #1C2321;
+      --accent: #C97B2B;
+      --link: #0F4C5C;
+      --success: #1E7F5C;
+      --warning: #C97B2B;
+      --error: #B83A3A;
+      --chart-1: #0F4C5C;
+      --chart-2: #1E7F5C;
+      --chart-3: #C97B2B;
+      --chart-4: #4B5E88;
+      --chart-5: #8B4A62;
+      --chart-6: #2E7D8B;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0F1413;
+        --content: #161D1B;
+        --card: #161D1B;
+        --sidebar: #111716;
+        --card-border: #222B29;
+        --border: #2E3A37;
+        --foreground: #EFECE6;
+        --muted-foreground: #9BA6A1;
+        --placeholder: #6B7671;
+        --code-foreground: #5CC0CF;
+        --primary: #3DA5B8;
+        --primary-foreground: #0B1211;
+        --secondary: #1F2826;
+        --secondary-foreground: #EFECE6;
+        --accent: #E29B4B;
+        --link: #56BDCE;
+        --success: #3DB589;
+        --warning: #E29B4B;
+        --error: #DF6666;
+        --chart-1: #3DA5B8;
+        --chart-2: #3DB589;
+        --chart-3: #E29B4B;
+        --chart-4: #7A93CC;
+        --chart-5: #C47A96;
+        --chart-6: #5CC0CF;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+
+    /* Editorial / Architectural Blueprint Aesthetics */
+    .font-display {
+      font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+    .font-mono-data {
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle architectural drafting grid backdrop */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .blueprint-dot-bg {
+      background-image: radial-gradient(color-mix(in srgb, var(--muted-foreground) 22%, transparent) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    /* Corner drafting crosshair ticks */
+    .draft-frame {
+      position: relative;
+    }
+    .draft-frame::before,
+    .draft-frame::after {
+      content: '+';
+      position: absolute;
+      font-family: ui-monospace, monospace;
+      font-size: 13px;
+      line-height: 1;
+      color: var(--muted-foreground);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .draft-frame::before { top: -7px; left: -5px; }
+    .draft-frame::after { bottom: -7px; right: -5px; }
+
+    /* Orchestrated entrance animations */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-rise {
+      animation: riseIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.12s; }
+    .delay-3 { animation-delay: 0.18s; }
+    .delay-4 { animation-delay: 0.24s; }
+
+    /* Animated SVG flow arrows */
+    @keyframes flowDash {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+    .flow-line {
+      stroke-dasharray: 8 6;
+      animation: flowDash 1.1s linear infinite;
+    }
+    .flow-line-slow {
+      stroke-dasharray: 6 6;
+      animation: flowDash 1.9s linear infinite;
+    }
+    .flow-line-reverse {
+      stroke-dasharray: 6 6;
+      animation: flowDash 1.5s linear infinite reverse;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.7; }
+      50% { transform: scale(1.06); opacity: 0.2; }
+      100% { transform: scale(0.92); opacity: 0.7; }
+    }
+    .node-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.6s ease-in-out infinite;
+    }
+
+    /* Live beacon */
+    @keyframes beacon {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+    .live-dot {
+      animation: beacon 1.8s ease-in-out infinite;
+    }
+
+    /* Plot hover lift */
+    .plot-tile {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .plot-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--foreground) 25%, transparent);
+    }
+
+    /* Tab transition */
+    .tab-panel {
+      animation: riseIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Smooth animated cost bars */
+    .bar-fill {
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hide scrollbar cleanly on mobile tab strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- HERO / MASTERPLAN HEADER -->
+    <header class="draft-frame relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] blueprint-grid p-6 sm:p-8 animate-rise">
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-3 max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-xs font-mono-data uppercase tracking-widest text-[var(--muted-foreground)]">
+            <span class="w-2 h-2 rounded-full bg-[var(--success)] live-dot"></span>
+            System Blueprint · v1.0 · requrnemt.md
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold leading-tight text-[var(--foreground)]">
+            Investor Home’s
+          </h1>
+          <p class="text-base sm:text-lg text-[var(--muted-foreground)] leading-relaxed">
+            Real Estate ERP + CRM + Sales Management Platform — <em>“One Platform. Complete Real Estate Business Management.”</em>
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1 text-xs">
+            <span class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">Admin Web Panel</span>
+            <span class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">Agent App (Android + iOS)</span>
+            <span class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">Customer Portal</span>
+            <span class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">Builder Portal</span>
+            <span class="px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">Franchise (Dynamic DB Plans)</span>
+          </div>
+        </div>
+
+        <!-- Quick Specs Block -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 shrink-0 lg:w-[420px]">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/90 p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Req. Sections</div>
+            <div class="font-mono-data text-xl font-bold mt-0.5 text-[var(--foreground)]">37</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/90 p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Modules</div>
+            <div class="font-mono-data text-xl font-bold mt-0.5 text-[var(--foreground)]">14</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/90 p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">User Types</div>
+            <div class="font-mono-data text-xl font-bold mt-0.5 text-[var(--foreground)]">5</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/90 p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Sales Levels</div>
+            <div class="font-mono-data text-xl font-bold mt-0.5 text-[var(--foreground)]">10</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/90 p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">3rd-Party APIs</div>
+            <div class="font-mono-data text-xl font-bold mt-0.5 text-[var(--primary)]">12</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)]/90 p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Build Phases</div>
+            <div class="font-mono-data text-xl font-bold mt-0.5 text-[var(--foreground)]">9</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="sticky top-2 z-30 rounded-xl border border-[var(--border)] bg-[var(--card)]/95 backdrop-blur p-1.5 shadow-sm animate-rise delay-1">
+      <div class="flex items-center gap-1 overflow-x-auto no-scrollbar" role="tablist">
+        <button data-tab="blueprint" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium transition-all bg-[var(--primary)] text-[var(--primary-foreground)]">
+          1. Flow & Architecture
+        </button>
+        <button data-tab="modules" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium transition-all text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)]">
+          2. Modules & Plot Map Demo
+        </button>
+        <button data-tab="hierarchy" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium transition-all text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)]">
+          3. Hierarchy & Roles
+        </button>
+        <button data-tab="integrations" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium transition-all text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)]">
+          4. 3rd-Party Integrations & Costing
+        </button>
+        <button data-tab="roadmap" class="tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium transition-all text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)]">
+          5. Roadmap & Vendor Checklist
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- TAB 1: FLOW & ARCHITECTURE                            -->
+    <!-- ===================================================== -->
+    <section id="tab-blueprint" class="tab-panel space-y-6">
+
+      <!-- End-to-End Animated Flow Pipeline -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-2xl font-bold">End-to-End Business Lifecycle</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Animated data flow from Section 37 — click any stage to inspect ownership, automation & audit triggers.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-mono-data text-[var(--muted-foreground)] border border-[var(--border)] rounded-full px-3 py-1">
+            <span class="w-2 h-2 rounded-full bg-[var(--primary)] live-dot"></span> Interactive Flow
+          </span>
+        </div>
+
+        <div class="overflow-x-auto pb-2">
+          <svg id="lifecycle-svg" viewBox="0 0 1120 286" class="w-full min-w-[900px] h-auto select-none">
+            <defs>
+              <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+              </marker>
+              <marker id="arrowHeadMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" />
+              </marker>
+            </defs>
+
+            <!-- Row 1 Flow Connectors (Nodes 0 -> 4) -->
+            <path d="M 190 66 L 236 66" stroke="var(--primary)" stroke-width="2.2" class="flow-line" marker-end="url(#arrowHead)" />
+            <path d="M 410 66 L 456 66" stroke="var(--primary)" stroke-width="2.2" class="flow-line" marker-end="url(#arrowHead)" />
+            <path d="M 630 66 L 676 66" stroke="var(--primary)" stroke-width="2.2" class="flow-line" marker-end="url(#arrowHead)" />
+            <path d="M 850 66 L 896 66" stroke="var(--primary)" stroke-width="2.2" class="flow-line" marker-end="url(#arrowHead)" />
+
+            <!-- Drop Arrow from Node 4 (PLOT SELECTION) down to Row 2 Node 5 (BOOKING) -->
+            <path d="M 985 104 L 985 130 L 105 130 L 105 156" fill="none" stroke="var(--accent)" stroke-width="2.2" class="flow-line-slow" marker-end="url(#arrowHead)" />
+            <!-- Traveling packet dot along the drop connector -->
+            <circle r="4.5" fill="var(--primary)">
+              <animateMotion dur="3.6s" repeatCount="indefinite" path="M 985 104 L 985 130 L 105 130 L 105 156" />
+            </circle>
+
+            <!-- Row 2 Flow Connectors (Nodes 5 -> 9) -->
+            <path d="M 190 198 L 236 198" stroke="var(--primary)" stroke-width="2.2" class="flow-line" marker-end="url(#arrowHead)" />
+            <path d="M 410 198 L 456 198" stroke="var(--primary)" stroke-width="2.2" class="flow-line" marker-end="url(#arrowHead)" />
+            <path d="M 630 198 L 676 198" stroke="var(--primary)" stroke-width="2.2" class="flow-line" marker-end="url(#arrowHead)" />
+            <path d="M 850 198 L 896 198" stroke="var(--primary)" stroke-width="2.2" class="flow-line" marker-end="url(#arrowHead)" />
+
+            <!-- Subtle Feedback Loop arrow from Customer Service back to Lead (Referral) -->
+            <path d="M 985 236 L 985 262 L 8 262 L 8 66 L 18 66" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" opacity="0.7" stroke-dasharray="4 4" marker-end="url(#arrowHeadMuted)" />
+            <text x="515" y="280" text-anchor="middle" font-size="12" fill="var(--muted-foreground)" font-family="ui-monospace, monospace">Referral & Repeat Buyer Loop → Feeds Back into Lead CRM</text>
+
+            <!-- Stage nodes injected by JS -->
+            <g id="lifecycle-nodes"></g>
+          </svg>
+        </div>
+
+        <!-- Stage Inspector Card -->
+        <div id="stage-inspector" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 sm:p-5 grid grid-cols-1 md:grid-cols-4 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- System Architecture Graph -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-2xl font-bold">System Architecture & Integration Bus</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">How 3 user platforms, multi-brand companies, real-time locking, and 12 third-party APIs communicate.</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 bg-[var(--primary)] inline-block"></span> Real-time API</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-4 h-0.5 bg-[var(--success)] inline-block"></span> Webhooks / Events</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto pb-2 blueprint-dot-bg rounded-xl border border-[var(--card-border)] p-4">
+          <svg viewBox="0 0 1080 420" class="w-full min-w-[840px] h-auto select-none">
+            <defs>
+              <marker id="archArrowP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+              </marker>
+              <marker id="archArrowS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--success)" />
+              </marker>
+            </defs>
+
+            <!-- Column Labels -->
+            <text x="115" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted-foreground)" font-family="ui-monospace, monospace">1 · CLIENT CHANNELS</text>
+            <text x="415" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted-foreground)" font-family="ui-monospace, monospace">2 · CORE API & ENGINES</text>
+            <text x="695" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted-foreground)" font-family="ui-monospace, monospace">3 · DATA & GOVERNANCE</text>
+            <text x="955" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="var(--muted-foreground)" font-family="ui-monospace, monospace">4 · 3RD-PARTY BUS (12)</text>
+
+            <!-- Animated Connectors Col 1 -> Col 2 -->
+            <path d="M 210 78 L 298 135" fill="none" stroke="var(--primary)" stroke-width="2" class="flow-line" marker-end="url(#archArrowP)" />
+            <path d="M 210 162 L 298 162" fill="none" stroke="var(--primary)" stroke-width="2" class="flow-line" marker-end="url(#archArrowP)" />
+            <path d="M 210 246 L 298 195" fill="none" stroke="var(--primary)" stroke-width="2" class="flow-line" marker-end="url(#archArrowP)" />
+            <path d="M 210 330 L 298 250" fill="none" stroke="var(--success)" stroke-width="2" class="flow-line-slow" marker-end="url(#archArrowS)" />
+
+            <!-- Animated Connectors Col 2 -> Col 3 -->
+            <path d="M 530 130 L 598 92" fill="none" stroke="var(--primary)" stroke-width="2" class="flow-line" marker-end="url(#archArrowP)" />
+            <path d="M 530 185 L 598 185" fill="none" stroke="var(--primary)" stroke-width="2" class="flow-line" marker-end="url(#archArrowP)" />
+            <path d="M 530 245 L 598 278" fill="none" stroke="var(--primary)" stroke-width="2" class="flow-line" marker-end="url(#archArrowP)" />
+            <path d="M 530 305 L 598 358" fill="none" stroke="var(--success)" stroke-width="1.8" class="flow-line-slow" marker-end="url(#archArrowS)" />
+
+            <!-- Animated Connectors Col 2/3 -> Col 4 -->
+            <path d="M 790 92 L 856 76" fill="none" stroke="var(--success)" stroke-width="1.8" class="flow-line" marker-end="url(#archArrowS)" />
+            <path d="M 790 185 L 856 164" fill="none" stroke="var(--success)" stroke-width="1.8" class="flow-line" marker-end="url(#archArrowS)" />
+            <path d="M 790 278 L 856 254" fill="none" stroke="var(--success)" stroke-width="1.8" class="flow-line" marker-end="url(#archArrowS)" />
+            <path d="M 790 358 L 856 344" fill="none" stroke="var(--success)" stroke-width="1.8" class="flow-line-reverse" marker-end="url(#archArrowS)" />
+
+            <!-- Moving pulse dots -->
+            <circle r="4" fill="var(--primary)"><animateMotion dur="2.2s" repeatCount="indefinite" path="M 210 162 L 298 162" /></circle>
+            <circle r="4" fill="var(--primary)"><animateMotion dur="2.6s" repeatCount="indefinite" path="M 530 185 L 598 185" /></circle>
+            <circle r="4" fill="var(--success)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M 790 185 L 856 164" /></circle>
+
+            <!-- COL 1: Client Channels -->
+            <g>
+              <rect x="20" y="46" width="190" height="64" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <rect x="20" y="46" width="6" height="64" rx="3" fill="var(--chart-1)" />
+              <text x="38" y="72" font-size="13" font-weight="700" fill="var(--foreground)">Admin Web Panel</text>
+              <text x="38" y="92" font-size="12" fill="var(--muted-foreground)">Dashboard · Controls · Approvals</text>
+
+              <rect x="20" y="130" width="190" height="64" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <rect x="20" y="130" width="6" height="64" rx="3" fill="var(--chart-2)" />
+              <text x="38" y="156" font-size="13" font-weight="700" fill="var(--foreground)">Agent App & Dash</text>
+              <text x="38" y="176" font-size="12" fill="var(--muted-foreground)">Android + iOS · Leads · Visits</text>
+
+              <rect x="20" y="214" width="190" height="64" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <rect x="20" y="214" width="6" height="64" rx="3" fill="var(--chart-3)" />
+              <text x="38" y="240" font-size="13" font-weight="700" fill="var(--foreground)">Customer Portal</text>
+              <text x="38" y="260" font-size="12" fill="var(--muted-foreground)">Browse · Buy · Receipts · Docs</text>
+
+              <rect x="20" y="298" width="190" height="64" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <rect x="20" y="298" width="6" height="64" rx="3" fill="var(--chart-4)" />
+              <text x="38" y="324" font-size="13" font-weight="700" fill="var(--foreground)">Builder & Franchise</text>
+              <text x="38" y="344" font-size="12" fill="var(--muted-foreground)">Uploads · 1-Yr Plot Investor</text>
+            </g>
+
+            <!-- COL 2: Core Backend Engines -->
+            <g>
+              <rect x="300" y="46" width="230" height="334" rx="14" fill="var(--background)" stroke="var(--primary)" stroke-width="2" />
+              <rect x="300" y="46" width="230" height="38" rx="12" fill="var(--primary)" />
+              <text x="415" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary-foreground)">API Gateway & Auth (RBAC/2FA)</text>
+
+              <rect x="316" y="100" width="198" height="44" rx="8" fill="var(--card)" stroke="var(--border)" />
+              <text x="415" y="120" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Lead Auto-Assign Engine</text>
+              <text x="415" y="136" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Round Robin · Geo · Perf</text>
+
+              <rect x="316" y="154" width="198" height="48" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="1.5" />
+              <text x="415" y="175" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">🔒 Real-Time Plot Lock</text>
+              <text x="415" y="192" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Prevents double-booking</text>
+
+              <rect x="316" y="212" width="198" height="44" rx="8" fill="var(--card)" stroke="var(--border)" />
+              <text x="415" y="232" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Commission & Target Calc</text>
+              <text x="415" y="248" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">10-Level · Project · Flat</text>
+
+              <rect x="316" y="266" width="198" height="44" rx="8" fill="var(--card)" stroke="var(--border)" />
+              <text x="415" y="286" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">PDF & Notification Worker</text>
+              <text x="415" y="302" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Receipts · Reminders · Alerts</text>
+
+              <rect x="316" y="320" width="198" height="44" rx="8" fill="var(--card)" stroke="var(--border)" />
+              <text x="415" y="340" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Multi-Company Tenant Bus</text>
+              <text x="415" y="356" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Investor Home's · Arsh</text>
+            </g>
+
+            <!-- COL 3: Data & Governance -->
+            <g>
+              <rect x="600" y="54" width="190" height="72" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <text x="695" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">Encrypted SQL DB</text>
+              <text x="695" y="106" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">PostgreSQL + Daily Backup</text>
+
+              <rect x="600" y="148" width="190" height="72" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <text x="695" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">Secure Cloud Storage</text>
+              <text x="695" y="200" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">KYC · Agreements · Maps</text>
+
+              <rect x="600" y="242" width="190" height="72" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <text x="695" y="272" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">Global Search Index</text>
+              <text x="695" y="294" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Plot · Mobile · Booking ID</text>
+
+              <rect x="600" y="330" width="190" height="58" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <text x="695" y="355" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">Immutable Audit Trail</text>
+              <text x="695" y="374" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Who · What · When Logs</text>
+            </g>
+
+            <!-- COL 4: External Integrations -->
+            <g>
+              <rect x="858" y="46" width="202" height="68" rx="10" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" />
+              <text x="959" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">Comms & Voice</text>
+              <text x="959" y="96" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">WhatsApp · SMS · Exotel</text>
+
+              <rect x="858" y="132" width="202" height="68" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <text x="959" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">Maps, Push & Email</text>
+              <text x="959" y="182" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Google Maps · FCM · SES</text>
+
+              <rect x="858" y="218" width="202" height="68" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <text x="959" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">Payments & Legal</text>
+              <text x="959" y="268" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Razorpay · Aadhaar e-Sign</text>
+
+              <rect x="858" y="304" width="202" height="72" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
+              <text x="959" y="332" text-anchor="middle" font-size="13" font-weight="700" fill="var(--foreground)">Ads & Accounting</text>
+              <text x="959" y="352" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Meta/Google Ads · Zoho</text>
+              <text x="959" y="368" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Play Store · Cloud Infra</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Multi-Brand Strip (Sec 29) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background: var(--chart-1)"></span>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold truncate">Investor Home’s</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Flagship Brand</div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background: var(--chart-2)"></span>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold truncate">Arsh Realty</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Shared Backend</div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background: var(--chart-3)"></span>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold truncate">Arsh Infra</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Shared Backend</div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-dashed border-[var(--border)] bg-[var(--background)] p-3 flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full shrink-0" style="background: var(--chart-4)"></span>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold truncate">+ Future Projects</div>
+              <div class="text-xs text-[var(--muted-foreground)]">Zero Re-platforming</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 2: MODULES & INTERACTIVE DIGITAL PLOT MAP DEMO    -->
+    <!-- ===================================================== -->
+    <section id="tab-modules" class="tab-panel hidden space-y-6">
+
+      <!-- Interactive Mini Demo: Digital Plot Map + Real-Time Lock -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-mono-data uppercase tracking-wider text-[var(--primary)]">Interactive Demo · Sections 3, 4 & 28</div>
+            <h2 class="font-display text-2xl font-bold mt-0.5">Live Digital Plot Map & Real-Time Lock Simulator</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Click any plot to inspect specs, simulate locking against double-booking, change status, and watch the Audit Trail update live.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]"><span class="w-2.5 h-2.5 rounded-full bg-[var(--success)]"></span> Available</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]"><span class="w-2.5 h-2.5 rounded-full bg-[var(--warning)]"></span> Hold</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]"><span class="w-2.5 h-2.5 rounded-full bg-[var(--primary)]"></span> Booked</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]"><span class="w-2.5 h-2.5 rounded-full bg-[var(--error)]"></span> Sold</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]"><span class="w-2.5 h-2.5 rounded-full bg-[var(--muted-foreground)]"></span> Cancelled</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Plot Grid Layout -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] blueprint-grid p-4">
+              <div class="text-xs font-mono-data text-[var(--muted-foreground)] mb-2 flex items-center justify-between">
+                <span>BLOCK A — 40 FT MAIN ROAD (NORTH FACING)</span>
+                <span id="plot-summary-counts" class="text-[var(--foreground)]"></span>
+              </div>
+              <div id="plot-grid-a" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+              <div class="my-3 py-1.5 rounded border border-dashed border-[var(--border)] text-center text-xs font-mono-data tracking-widest text-[var(--muted-foreground)] bg-[var(--card)]/70">
+                ═══════ 30 FT INTERNAL ROAD ═══════
+              </div>
+
+              <div class="text-xs font-mono-data text-[var(--muted-foreground)] mb-2">BLOCK B — PARK FACING (EAST / CORNER)</div>
+              <div id="plot-grid-b" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+            </div>
+          </div>
+
+          <!-- Plot Inspector & Audit Feed -->
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <div id="plot-inspector" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 flex-1">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-xs font-mono-data uppercase tracking-wider text-[var(--muted-foreground)]">Live Audit Trail (Sec 28)</h3>
+                <span class="w-2 h-2 rounded-full bg-[var(--success)] live-dot"></span>
+              </div>
+              <ul id="audit-log" class="space-y-2 text-xs max-h-40 overflow-y-auto">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 Core Modules Grid -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-2xl font-bold">12 Core System Modules</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Complete breakdown mapped to Sections 1–32 of <span class="font-mono-data">requrnemt.md</span>.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="module-search" type="text" placeholder="Search features..." class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)] placeholder:text-[var(--placeholder)] w-full sm:w-56 focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+          </div>
+        </div>
+
+        <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 3: HIERARCHY & ROLES                              -->
+    <!-- ===================================================== -->
+    <section id="tab-hierarchy" class="tab-panel hidden space-y-6">
+
+      <!-- 10-Level Sales Hierarchy Animated SVG -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+        <div>
+          <div class="text-xs font-mono-data uppercase tracking-wider text-[var(--primary)]">Section 12 & 13 · Team & Level Commissions</div>
+          <h2 class="font-display text-2xl font-bold mt-0.5">10-Level Sales Hierarchy Flow</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Click any designation to see its reporting chain, tracked KPIs, and commission eligibility.</p>
+        </div>
+
+        <div class="overflow-x-auto pb-2">
+          <svg viewBox="0 0 1100 130" class="w-full min-w-[920px] h-auto select-none">
+            <defs>
+              <marker id="hierArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+              </marker>
+            </defs>
+            <g id="hierarchy-arrows"></g>
+            <g id="hierarchy-nodes"></g>
+          </svg>
+        </div>
+
+        <div id="hierarchy-detail" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- MLM Agent Joining (₹10,000 Fee) & Downline Tree Card -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-mono-data uppercase tracking-wider text-[var(--primary)]">Section 12A · MLM Referral Network</div>
+            <h2 class="font-display text-2xl font-bold mt-0.5">Agent Joining (₹10,000 Fee) & Sub-Agent Tree (L1 → L10)</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Every active Agent can recruit sub-agents via referral link/QR. Sub-agents pay a <strong>₹10,000 joining fee</strong>, unlock their own referral code, and recruit deeper down to Level 10+.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono-data font-semibold border border-[var(--border)] bg-[var(--background)]">Joining Fee: ₹10,000</span>
+        </div>
+
+        <div class="overflow-x-auto pb-1">
+          <svg viewBox="0 0 980 210" class="w-full min-w-[740px] h-auto select-none">
+            <defs>
+              <marker id="mlmBlueArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" style="fill: var(--primary);" />
+              </marker>
+            </defs>
+            <!-- Tree connectors -->
+            <path d="M 490 62 L 245 96" fill="none" stroke-width="2" class="flow-line" style="stroke: var(--primary);" marker-end="url(#mlmBlueArr)" />
+            <path d="M 490 62 L 490 96" fill="none" stroke-width="2" class="flow-line" style="stroke: var(--primary);" marker-end="url(#mlmBlueArr)" />
+            <path d="M 490 62 L 735 96" fill="none" stroke-width="2" class="flow-line" style="stroke: var(--primary);" marker-end="url(#mlmBlueArr)" />
+
+            <path d="M 245 144 L 145 168" fill="none" stroke-width="1.6" class="flow-line-slow" style="stroke: var(--success);" marker-end="url(#mlmBlueArr)" />
+            <path d="M 245 144 L 345 168" fill="none" stroke-width="1.6" class="flow-line-slow" style="stroke: var(--success);" marker-end="url(#mlmBlueArr)" />
+            <path d="M 735 144 L 635 168" fill="none" stroke-width="1.6" class="flow-line-slow" style="stroke: var(--warning);" marker-end="url(#mlmBlueArr)" />
+            <path d="M 735 144 L 835 168" fill="none" stroke-width="1.6" class="flow-line-slow" style="stroke: var(--success);" marker-end="url(#mlmBlueArr)" />
+
+            <!-- Root Sponsor -->
+            <rect x="370" y="14" width="240" height="48" rx="10" stroke-width="2" style="fill: var(--primary); stroke: var(--primary);" />
+            <text x="490" y="34" text-anchor="middle" font-size="12" font-weight="700" style="fill: var(--primary-foreground);">Parent Agent (Active)</text>
+            <text x="490" y="51" text-anchor="middle" font-size="12" style="fill: var(--primary-foreground); opacity:0.9;">Shares Referral Link / QR</text>
+
+            <!-- Level 1 Sub-Agents -->
+            <rect x="155" y="96" width="180" height="48" rx="10" stroke-width="1.5" style="fill: var(--background); stroke: var(--success);" />
+            <text x="245" y="116" text-anchor="middle" font-size="12" font-weight="700" style="fill: var(--foreground);">Sub-Agent A (L1)</text>
+            <text x="245" y="133" text-anchor="middle" font-size="12" style="fill: var(--success);">₹10k Paid · Active</text>
+
+            <rect x="400" y="96" width="180" height="48" rx="10" stroke-width="1.5" style="fill: var(--background); stroke: var(--warning);" />
+            <text x="490" y="116" text-anchor="middle" font-size="12" font-weight="700" style="fill: var(--foreground);">Sub-Agent B (L1)</text>
+            <text x="490" y="133" text-anchor="middle" font-size="12" style="fill: var(--warning);">PENDING_FEE (₹10k)</text>
+
+            <rect x="645" y="96" width="180" height="48" rx="10" stroke-width="1.5" style="fill: var(--background); stroke: var(--success);" />
+            <text x="735" y="116" text-anchor="middle" font-size="12" font-weight="700" style="fill: var(--foreground);">Sub-Agent C (L1)</text>
+            <text x="735" y="133" text-anchor="middle" font-size="12" style="fill: var(--success);">₹10k Paid · Active</text>
+
+            <!-- Deeper Levels -->
+            <rect x="65" y="168" width="160" height="34" rx="8" stroke-width="1.3" style="fill: var(--card); stroke: var(--border);" />
+            <text x="145" y="189" text-anchor="middle" font-size="12" style="fill: var(--foreground);">L2 Sub-Agent → L10</text>
+            <rect x="265" y="168" width="160" height="34" rx="8" stroke-width="1.3" style="fill: var(--card); stroke: var(--border);" />
+            <text x="345" y="189" text-anchor="middle" font-size="12" style="fill: var(--foreground);">L2 Sub-Agent → L10</text>
+            <rect x="555" y="168" width="160" height="34" rx="8" stroke-width="1.3" style="fill: var(--card); stroke: var(--border);" />
+            <text x="635" y="189" text-anchor="middle" font-size="12" style="fill: var(--muted-foreground);">Fee Pending → Locked</text>
+            <rect x="755" y="168" width="160" height="34" rx="8" stroke-width="1.3" style="fill: var(--card); stroke: var(--border);" />
+            <text x="835" y="189" text-anchor="middle" font-size="12" style="fill: var(--foreground);">L2 Sub-Agent → L10</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs pt-1">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
+            <div class="flex items-center justify-between font-semibold">
+              <span>A. Direct Agent Joining Bonus (₹10,000 Fee)</span>
+              <span class="font-mono-data text-[var(--primary)]">Stops after L6</span>
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-center font-mono-data">
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L1</div><div class="font-bold">₹3,000</div></div>
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L2</div><div class="font-bold">₹2,000</div></div>
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L3</div><div class="font-bold">₹1,000</div></div>
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L4</div><div class="font-bold">₹800</div></div>
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L5</div><div class="font-bold">₹500</div></div>
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L6</div><div class="font-bold">₹200</div></div>
+            </div>
+            <div class="text-[var(--muted-foreground)]">Total distributed: <strong>₹7,500</strong> · Company retains: <strong>₹2,500</strong> · L7+: <strong>₹0</strong></div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-2">
+            <div class="flex items-center justify-between font-semibold">
+              <span>B. Property Sale Commission (% Deal Amount)</span>
+              <span class="font-mono-data text-[var(--success)]">Stops after L10</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5 text-center font-mono-data">
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L1</div><div class="font-bold">8%</div></div>
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L2</div><div class="font-bold">5%</div></div>
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L3</div><div class="font-bold">3%</div></div>
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L4</div><div class="font-bold">2%</div></div>
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L5</div><div class="font-bold">1%</div></div>
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L6</div><div class="font-bold">0.5%</div></div>
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L7</div><div class="font-bold">0.25%</div></div>
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L8</div><div class="font-bold">0.25%</div></div>
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L9</div><div class="font-bold">0.25%</div></div>
+              <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">L10</div><div class="font-bold">0.25%</div></div>
+            </div>
+            <div class="text-[var(--muted-foreground)]">Max total payout: <strong>20.5%</strong> of deal amount · L11+: <strong>0%</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 User Modules & Permissions Matrix -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+        <div>
+          <div class="text-xs font-mono-data uppercase tracking-wider text-[var(--primary)]">Sections 2, 17, 18 & 20 · User Modules & RBAC</div>
+          <h2 class="font-display text-2xl font-bold mt-0.5">5 User Modules & Access Control Matrix</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Updated module ownership across Admin, Agent (Android + iOS), Customer, Builder, and Franchise (1-Year Plot Investor).</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+            <div class="text-xs font-mono-data uppercase text-[var(--primary)]">Web Panel</div>
+            <h3 class="font-display text-lg font-bold">Admin</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Full dashboard, approvals, pricing, payouts, RBAC, reports & audit logs.</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+            <div class="text-xs font-mono-data uppercase text-[var(--primary)]">Android + iOS</div>
+            <h3 class="font-display text-lg font-bold">Agent</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">App + dashboard for leads, visits, live map, bookings, targets & commission.</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+            <div class="text-xs font-mono-data uppercase text-[var(--primary)]">Web / Mobile</div>
+            <h3 class="font-display text-lg font-bold">Customer</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Browse projects, view buy details, payment schedules, receipts & KYC docs.</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+            <div class="text-xs font-mono-data uppercase text-[var(--primary)]">Upload Portal</div>
+            <h3 class="font-display text-lg font-bold">Builder</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">Upload & manage projects, plots, flats, villas, pricing, brochures & approvals.</p>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+            <div class="text-xs font-mono-data uppercase text-[var(--warning)]">Dynamic DB Plans</div>
+            <h3 class="font-display text-lg font-bold">Franchises</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">No buy/sell. DB table <code>franchise_plans</code> (e.g. ₹10L/1yr→₹20L, ₹20L/4yr→₹50L, ₹50L/10yr→₹1Cr).</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[700px] text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-xs font-mono-data uppercase text-[var(--muted-foreground)]">
+                <th class="py-3 pr-4">Capability / Module</th>
+                <th class="py-3 px-3 text-center">Admin</th>
+                <th class="py-3 px-3 text-center">Agent</th>
+                <th class="py-3 px-3 text-center">Customer</th>
+                <th class="py-3 px-3 text-center">Builder</th>
+                <th class="py-3 pl-3 text-center">Franchises</th>
+              </tr>
+            </thead>
+            <tbody id="rbac-body" class="divide-y divide-[var(--card-border)]">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 4: 3RD-PARTY INTEGRATIONS & COSTING               -->
+    <!-- ===================================================== -->
+    <section id="tab-integrations" class="tab-panel hidden space-y-6">
+
+      <!-- Answer Banner + Scale Presets -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="text-xs font-mono-data uppercase tracking-wider text-[var(--primary)]">Sections 7, 19, 24, 25, 26, 30 & 33</div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">12 Third-Party Integrations Required & Estimated Costing</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">
+              <strong>7 Core (Launch Mandatory — incl. iOS Store)</strong> · <strong>3 Growth & Marketing</strong> · <strong>2 Enterprise / Optional</strong>. Switch scale preset or toggle integrations below to recalculate live INR estimates.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0" id="preset-btns">
+            <button data-preset="launch" class="preset-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] transition-all bg-[var(--primary)] text-[var(--primary-foreground)]">
+              Launch (1 Project · 10 Team)
+            </button>
+            <button data-preset="growth" class="preset-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] transition-all bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)]">
+              Growth (3 Projects · 35 Team)
+            </button>
+            <button data-preset="enterprise" class="preset-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] transition-all bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)]">
+              Enterprise (Multi-Brand · 100+)
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Cost KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+            <div class="text-xs text-[var(--muted-foreground)]">Selected Integrations</div>
+            <div class="font-mono-data text-2xl font-bold mt-1" id="cost-selected-count">12 / 12</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Toggle rows below to customize</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+            <div class="text-xs text-[var(--muted-foreground)]">Est. Monthly Recurring</div>
+            <div class="font-mono-data text-2xl font-bold mt-1 text-[var(--primary)]" id="cost-monthly-total">₹0</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Excl. 18% GST & PG % fee</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+            <div class="text-xs text-[var(--muted-foreground)]">Est. Annual Run-Rate</div>
+            <div class="font-mono-data text-2xl font-bold mt-1" id="cost-annual-total">₹0</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Includes DLT / Store renewals</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+            <div class="text-xs text-[var(--muted-foreground)]">One-Time Setup / Reg.</div>
+            <div class="font-mono-data text-2xl font-bold mt-1 text-[var(--success)]" id="cost-onetime-total">₹0</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Play Store, DLT 1st yr, etc.</div>
+          </div>
+        </div>
+
+        <!-- Animated Cost Breakdown Bar Chart -->
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-mono-data uppercase tracking-wider text-[var(--muted-foreground)]">Monthly Cost Distribution by Category</h3>
+            <span class="text-xs text-[var(--muted-foreground)] font-mono-data">Indicative India Rates (2025–2026)</span>
+          </div>
+          <div id="cost-bars" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Integration Cost Table -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display text-xl font-bold">Complete Integration Schedule & Unit Pricing</h3>
+          <div class="flex gap-2 text-xs">
+            <button id="select-core-btn" class="px-3 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]">Core Only (7)</button>
+            <button id="select-all-btn" class="px-3 py-1 rounded-md border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]">Select All (12)</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[820px] text-sm border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-left text-xs font-mono-data uppercase text-[var(--muted-foreground)]">
+                <th class="py-3 pr-2 w-10">Use</th>
+                <th class="py-3 px-2">Integration & Providers</th>
+                <th class="py-3 px-2">Tier</th>
+                <th class="py-3 px-2">Unit Rate / Pricing Basis (India)</th>
+                <th class="py-3 px-2 text-right">One-Time</th>
+                <th class="py-3 pl-2 text-right">Est. Monthly</th>
+              </tr>
+            </thead>
+            <tbody id="integrations-body" class="divide-y divide-[var(--card-border)]">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rounded-xl border border-[var(--warning)]/40 bg-[var(--background)] p-4 text-xs text-[var(--muted-foreground)] space-y-1.5 leading-relaxed">
+          <div class="font-semibold text-[var(--foreground)]">Important Notes on Costing & Ownership (Sections 31–33)</div>
+          <p>• <strong>Not Included Above:</strong> One-time software development fee (quoted separately by vendor under Basic / Professional / Enterprise packages), custom domain (~₹800–₹1,500/yr), digital ad spend (Meta/Google Ads), and percentage payment gateway charges (2% + 18% GST per Razorpay domestic transaction, only charged when customers pay online).</p>
+          <p>• <strong>Taxation:</strong> Most SaaS/API providers in India charge <strong>18% GST</strong> extra (except DLT ₹5,900 which is shown incl. GST). Google/Apple USD fees are converted at ~₹86/USD.</p>
+          <p>• <strong>Account Ownership:</strong> Per Section 31, Investor Home’s should register Cloud, Domain, WhatsApp Business API, SMS DLT, Payment Gateway, and Play Console accounts directly in the company’s own name.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 5: ROADMAP & VENDOR CHECKLIST                     -->
+    <!-- ===================================================== -->
+    <section id="tab-roadmap" class="tab-panel hidden space-y-6">
+
+      <!-- 9-Phase Timeline -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-mono-data uppercase tracking-wider text-[var(--primary)]">Section 34 · Milestone-Based Delivery</div>
+            <h2 class="font-display text-2xl font-bold mt-0.5">9-Phase Development Roadmap</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Illustrative 20-week phased Gantt — vendor must propose confirmed milestone dates & payment splits.</p>
+          </div>
+          <span class="text-xs font-mono-data px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">~16–24 Weeks Typical</span>
+        </div>
+
+        <div id="roadmap-bars" class="space-y-2.5 pt-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- 3 Vendor Package Options (Sec 35) -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+        <div>
+          <div class="text-xs font-mono-data uppercase tracking-wider text-[var(--primary)]">Section 35 · Quotation Scope Options</div>
+          <h2 class="font-display text-2xl font-bold mt-0.5">3 Vendor Package Tiers to Request</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-5 space-y-3">
+            <div class="text-xs font-mono-data uppercase text-[var(--muted-foreground)]">Option A</div>
+            <h3 class="font-display text-xl font-bold">Basic Package</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Core CRM & Sales starter for single brand / initial launch.</p>
+            <ul class="text-xs space-y-1.5 text-[var(--foreground)]">
+              <li>✓ Web Admin Panel + Lead CRM</li>
+              <li>✓ Project & Plot Inventory List</li>
+              <li>✓ Site Visits & Basic Booking</li>
+              <li>✓ Payment Tracking & PDF Receipts</li>
+              <li>✓ Basic Reports + Role Access</li>
+              <li class="text-[var(--muted-foreground)]">– Quote: Vendor Proposal</li>
+            </ul>
+          </div>
+          <div class="rounded-xl border-2 border-[var(--primary)] bg-[var(--background)] p-5 space-y-3 relative">
+            <span class="absolute top-3 right-3 text-xs font-mono-data px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)]">Recommended</span>
+            <div class="text-xs font-mono-data uppercase text-[var(--primary)]">Option B</div>
+            <h3 class="font-display text-xl font-bold">Professional Package</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Full field sales, digital plot map & automated commissions.</p>
+            <ul class="text-xs space-y-1.5 text-[var(--foreground)]">
+              <li>✓ Everything in Basic</li>
+              <li>✓ Interactive Digital Plot Map + Lock</li>
+              <li>✓ Android App (Associate + Mgmt)</li>
+              <li>✓ 10-Level Team & Commission Engine</li>
+              <li>✓ WhatsApp Business API + SMS + Calls</li>
+              <li>✓ Customer Portal + All 16 Reports</li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-5 space-y-3">
+            <div class="text-xs font-mono-data uppercase text-[var(--muted-foreground)]">Option C</div>
+            <h3 class="font-display text-xl font-bold">Enterprise Package</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Multi-brand ecosystem with full legal & ERP automation.</p>
+            <ul class="text-xs space-y-1.5 text-[var(--foreground)]">
+              <li>✓ Everything in Professional</li>
+              <li>✓ Multi-Company (Arsh Realty / Infra)</li>
+              <li>✓ iOS App + Advanced Landing Pages</li>
+              <li>✓ Payment Gateway + Aadhaar e-Sign</li>
+              <li>✓ Zoho Books / Tally Sync + 2FA</li>
+              <li>✓ Dedicated SLA & Custom Analytics</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 20-Point Vendor Quotation Checklist (Sec 36) -->
+      <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-mono-data uppercase tracking-wider text-[var(--primary)]">Sections 31, 32 & 36 · Due Diligence</div>
+            <h2 class="font-display text-2xl font-bold mt-0.5">20-Point Mandatory Vendor Quotation Checklist</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Check off items as you receive and verify vendor proposals.</p>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="font-mono-data text-lg font-bold text-[var(--primary)]" id="vendor-progress-text">0 / 20 verified</div>
+            <div class="w-40 h-2 rounded-full bg-[var(--secondary)] overflow-hidden mt-1">
+              <div id="vendor-progress-bar" class="h-full bg-[var(--primary)] bar-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="vendor-checklist" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2 pb-6 space-y-1">
+      <div>Investor Home’s · Real Estate ERP + CRM + Sales Management System · Architectural Blueprint</div>
+      <div>Source: <span class="font-mono-data">requrnemt.md</span> · Pricing estimates reflect indicative 2025–2026 Indian market rates excluding GST & vendor development fees.</div>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. TAB NAVIGATION
+    // =========================================================================
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach(b => {
+          const active = b.dataset.tab === target;
+          b.className = active
+            ? 'tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium transition-all bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'tab-btn whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium transition-all text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)]';
+        });
+        tabPanels.forEach(p => {
+          p.classList.toggle('hidden', p.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    // =========================================================================
+    // 2. END-TO-END LIFECYCLE FLOW (Tab 1)
+    // =========================================================================
+    const lifecycleStages = [
+      { id: '01', name: 'LEAD', short: 'Capture & Assign', owner: 'CRM + Auto-Assign', sec: 'Sec 5, 6, 25', auto: 'WhatsApp Welcome + Push Alert', detail: 'Captures leads from FB, IG, Google, Website, Walk-in, Referral & Associates. Auto-distributes via Round Robin, Location, Project, or Performance rules.' },
+      { id: '02', name: 'CALL', short: 'Click-to-Call', owner: 'Sales Associate', sec: 'Sec 7', auto: 'Call History Log + Recording*', detail: 'In-app click-to-call via cloud telephony with call notes, outcome tags, and optional legal recording integration.' },
+      { id: '03', name: 'FOLLOW-UP', short: 'Status Pipeline', owner: 'Sales Associate', sec: 'Sec 5, 7, 19', auto: 'Follow-up Reminder (Push + WA)', detail: 'Tracks 10 statuses from Contacted to Future Follow-up with scheduled reminder alerts and brochure/location auto-share.' },
+      { id: '04', name: 'SITE VISIT', short: 'Pickup & Feedback', owner: 'Associate & Mgr', sec: 'Sec 8', auto: 'WA Visit Confirmation + Map Pin', detail: 'Schedules customer, project, date/time, and pickup location. Post-visit captures feedback, interested plot, budget & next step.' },
+      { id: '05', name: 'PLOT SELECT', short: 'Live Digital Map', owner: 'Inventory Engine', sec: 'Sec 3, 4', auto: 'Real-Time Lock Triggered', detail: 'Interactive map displays Available, Hold, Booked, Sold, Cancelled. Instant lock prevents two associates from booking the same plot.' },
+      { id: '06', name: 'BOOKING', short: 'Online Form', owner: 'Associate → Admin', sec: 'Sec 9, 11', auto: 'Booking ID + Receipt PDF + WA', detail: 'Generates unique Booking ID, auto-switches plot to BOOKED, creates branded PDF booking receipt, and sends customer confirmation.' },
+      { id: '07', name: 'PAYMENT', short: 'Schedule & Collect', owner: 'Accounts / PG', sec: 'Sec 10, 11', auto: 'Due/Overdue Reminder + Receipt', detail: 'Tracks booking, installments, development & balance charges. Calculates Total Sale Value, Collection, Outstanding & Overdue.' },
+      { id: '08', name: 'COMMISSION', short: 'Multi-Level Calc', owner: 'Finance / Admin', sec: 'Sec 12, 13, 14', auto: 'Statement PDF + Target Update', detail: 'Auto-calculates Direct, Team, Level (L1 President→L10 SO), Project, Plot, Flat commissions & campaign bonuses (Tour/Car/Cash).' },
+      { id: '09', name: 'REGISTRATION', short: 'Agreements & KYC', owner: 'Legal / Admin', sec: 'Sec 11, 21', auto: 'e-Sign + Cloud Vault Archive', detail: 'Stores Aadhaar, PAN, Allotment Letter, Demand Letter, Agreement & Registry docs in encrypted cloud storage with audit logs.' },
+      { id: '10', name: 'CUST. SERVICE', short: 'Self-Serve Portal', owner: 'Customer Portal', sec: 'Sec 18, 19', auto: 'Wishes + Referral Loop', detail: 'Customer logs in via OTP/mobile to view booking, payment schedule, outstanding balance, receipts, docs & assigned contact.' }
+    ];
+
+    let activeStageIdx = 0;
+    const svgNS = 'http://www.w3.org/2000/svg';
+
+    function renderLifecycle() {
+      const container = document.getElementById('lifecycle-nodes');
+      container.innerHTML = '';
+
+      lifecycleStages.forEach((st, i) => {
+        const row = i < 5 ? 0 : 1;
+        const col = i < 5 ? i : i - 5;
+        const x = 20 + col * 220;
+        const y = row === 0 ? 28 : 160;
+        const isActive = i === activeStageIdx;
+
+        const g = document.createElementNS(svgNS, 'g');
+        g.style.cursor = 'pointer';
+        g.addEventListener('click', () => {
+          activeStageIdx = i;
+          renderLifecycle();
+        });
+
+        const rect = document.createElementNS(svgNS, 'rect');
+        rect.setAttribute('x', x);
+        rect.setAttribute('y', y);
+        rect.setAttribute('width', 170);
+        rect.setAttribute('height', 76);
+        rect.setAttribute('rx', 12);
+        rect.setAttribute('fill', isActive ? 'var(--primary)' : 'var(--background)');
+        rect.setAttribute('stroke', isActive ? 'var(--primary)' : 'var(--border)');
+        rect.setAttribute('stroke-width', isActive ? '2.5' : '1.5');
+        g.appendChild(rect);
+
+        if (isActive) {
+          const halo = document.createElementNS(svgNS, 'rect');
+          halo.setAttribute('x', x - 4);
+          halo.setAttribute('y', y - 4);
+          halo.setAttribute('width', 178);
+          halo.setAttribute('height', 84);
+          halo.setAttribute('rx', 15);
+          halo.setAttribute('fill', 'none');
+          halo.setAttribute('stroke', 'var(--primary)');
+          halo.setAttribute('stroke-width', '1.5');
+          halo.setAttribute('class', 'node-pulse');
+          g.appendChild(halo);
+        }
+
+        const num = document.createElementNS(svgNS, 'text');
+        num.setAttribute('x', x + 14);
+        num.setAttribute('y', y + 22);
+        num.setAttribute('font-size', '12');
+        num.setAttribute('font-family', 'ui-monospace, monospace');
+        num.setAttribute('fill', isActive ? 'var(--primary-foreground)' : 'var(--muted-foreground)');
+        num.setAttribute('opacity', isActive ? '0.85' : '1');
+        num.textContent = `${st.id} · ${st.sec.split(',')[0]}`;
+        g.appendChild(num);
+
+        const title = document.createElementNS(svgNS, 'text');
+        title.setAttribute('x', x + 14);
+        title.setAttribute('y', y + 44);
+        title.setAttribute('font-size', '13');
+        title.setAttribute('font-weight', '700');
+        title.setAttribute('fill', isActive ? 'var(--primary-foreground)' : 'var(--foreground)');
+        title.textContent = st.name;
+        g.appendChild(title);
+
+        const sub = document.createElementNS(svgNS, 'text');
+        sub.setAttribute('x', x + 14);
+        sub.setAttribute('y', y + 63);
+        sub.setAttribute('font-size', '12');
+        sub.setAttribute('fill', isActive ? 'var(--primary-foreground)' : 'var(--muted-foreground)');
+        sub.setAttribute('opacity', isActive ? '0.9' : '1');
+        sub.textContent = st.short;
+        g.appendChild(sub);
+
+        container.appendChild(g);
+      });
+
+      const s = lifecycleStages[activeStageIdx];
+      document.getElementById('stage-inspector').innerHTML = `
+        <div class="md:col-span-2 space-y-1">
+          <div class="text-xs font-mono-data uppercase text-[var(--primary)]">Stage ${s.id} · ${s.sec}</div>
+          <h3 class="font-display text-xl font-bold">${s.name} — ${s.short}</h3>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">${s.detail}</p>
+        </div>
+        <div class="space-y-1 border-t md:border-t-0 md:border-l border-[var(--border)] pt-3 md:pt-0 md:pl-4">
+          <div class="text-xs font-mono-data uppercase text-[var(--muted-foreground)]">Primary Owner</div>
+          <div class="text-sm font-semibold">${s.owner}</div>
+        </div>
+        <div class="space-y-1 border-t md:border-t-0 md:border-l border-[var(--border)] pt-3 md:pt-0 md:pl-4">
+          <div class="text-xs font-mono-data uppercase text-[var(--muted-foreground)]">Auto-Trigger</div>
+          <div class="text-sm font-semibold text-[var(--success)]">${s.auto}</div>
+        </div>
+      `;
+    }
+    renderLifecycle();
+
+    // =========================================================================
+    // 3. INTERACTIVE DIGITAL PLOT MAP DEMO (Tab 2)
+    // =========================================================================
+    const plotsData = [
+      { id: 'A-101', block: 'A', size: 200, rate: 18500, facing: 'North', road: '40 ft', type: 'Corner', status: 'sold', customer: 'Rajesh Sharma', assoc: 'Vikram Singh', date: '12 Nov 2026', payment: '100% Paid' },
+      { id: 'A-102', block: 'A', size: 150, rate: 17500, facing: 'North', road: '40 ft', type: 'Normal', status: 'booked', customer: 'Neha Verma', assoc: 'Priya Nair', date: '04 Dec 2026', payment: '25% Token Paid' },
+      { id: 'A-103', block: 'A', size: 150, rate: 17500, facing: 'North', road: '40 ft', type: 'Normal', status: 'available', customer: '-', assoc: '-', date: '-', payment: '-' },
+      { id: 'A-104', block: 'A', size: 180, rate: 18000, facing: 'North-East', road: '40 ft', type: 'Corner', status: 'hold', customer: 'Amit Patel (Hold)', assoc: 'Rohit Mehra', date: 'Today, 14:20', payment: 'Awaiting Token' },
+      { id: 'B-201', block: 'B', size: 120, rate: 16500, facing: 'East', road: '30 ft', type: 'Park', status: 'available', customer: '-', assoc: '-', date: '-', payment: '-' },
+      { id: 'B-202', block: 'B', size: 120, rate: 16500, facing: 'East', road: '30 ft', type: 'Park', status: 'available', customer: '-', assoc: '-', date: '-', payment: '-' },
+      { id: 'B-203', block: 'B', size: 120, rate: 16500, facing: 'East', road: '30 ft', type: 'Normal', status: 'cancelled', customer: 'S. Kulkarni (Prev)', assoc: 'Anita Rao', date: '19 Oct 2026', payment: 'Refund Processed' },
+      { id: 'B-204', block: 'B', size: 160, rate: 17200, facing: 'East-South', road: '30 ft', type: 'Corner', status: 'booked', customer: 'Deepak Gupta', assoc: 'Vikram Singh', date: '22 Dec 2026', payment: '40% Paid' },
+    ];
+
+    const statusMeta = {
+      available: { label: 'Available', color: 'var(--success)' },
+      hold:      { label: 'Hold',      color: 'var(--warning)' },
+      booked:    { label: 'Booked',    color: 'var(--primary)' },
+      sold:      { label: 'Sold',      color: 'var(--error)' },
+      cancelled: { label: 'Cancelled', color: 'var(--muted-foreground)' }
+    };
+
+    let selectedPlotId = 'A-103';
+    const auditLogs = [
+      { time: '14:20', user: 'Rohit Mehra (SO)', text: 'Held Plot A-104 (real-time lock active)' },
+      { time: '11:05', user: 'Priya Nair (SM)', text: 'Updated Plot A-102 token payment received' },
+      { time: '09:42', user: 'Super Admin', text: 'Adjusted Block A corner rate to ₹18,500/sq.yd' },
+    ];
+
+    function formatINR(num) {
+      return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function addAudit(user, text) {
+      const now = new Date();
+      const time = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      auditLogs.unshift({ time, user, text });
+      if (auditLogs.length > 8) auditLogs.pop();
+    }
+
+    function renderPlotMap() {
+      const gridA = document.getElementById('plot-grid-a');
+      const gridB = document.getElementById('plot-grid-b');
+      gridA.innerHTML = '';
+      gridB.innerHTML = '';
+
+      const counts = { available: 0, hold: 0, booked: 0, sold: 0, cancelled: 0 };
+
+      plotsData.forEach(p => {
+        counts[p.status]++;
+        const meta = statusMeta[p.status];
+        const isSel = p.id === selectedPlotId;
+
+        const btn = document.createElement('button');
+        btn.className = `plot-tile text-left rounded-xl p-3 border-2 bg-[var(--card)] transition-all ${isSel ? 'ring-2 ring-[var(--primary)]' : ''}`;
+        btn.style.borderColor = isSel ? 'var(--primary)' : meta.color;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-mono-data text-sm font-bold">${p.id}</span>
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${meta.color}"></span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">${p.size} sq.yd · ${p.type}</div>
+          <div class="text-xs font-mono-data mt-1 font-medium" style="color:${meta.color}">${meta.label}</div>
+        `;
+        btn.addEventListener('click', () => {
+          selectedPlotId = p.id;
+          renderPlotMap();
+        });
+        (p.block === 'A' ? gridA : gridB).appendChild(btn);
+      });
+
+      document.getElementById('plot-summary-counts').textContent =
+        `${counts.available} Avail · ${counts.hold} Hold · ${counts.booked} Booked · ${counts.sold} Sold`;
+
+      const p = plotsData.find(x => x.id === selectedPlotId);
+      const total = p.size * p.rate;
+      const meta = statusMeta[p.status];
+
+      document.getElementById('plot-inspector').innerHTML = `
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-xs font-mono-data text-[var(--muted-foreground)]">Plot Selected</div>
+            <h3 class="font-display text-2xl font-bold">${p.id}</h3>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold border" style="border-color:${meta.color}; color:${meta.color}">
+            ${meta.label}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">Size / Type</div>
+            <div class="font-semibold mt-0.5">${p.size} sq.yd (${p.type})</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">Rate / sq.yd</div>
+            <div class="font-mono-data font-semibold mt-0.5">${formatINR(p.rate)}</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">Total Amount</div>
+            <div class="font-mono-data font-bold mt-0.5 text-[var(--primary)]">${formatINR(total)}</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">Facing / Road</div>
+            <div class="font-semibold mt-0.5">${p.facing} · ${p.road}</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--card-border)] col-span-2 flex justify-between gap-2">
+            <div><span class="text-[var(--muted-foreground)]">Customer:</span> <strong>${p.customer}</strong></div>
+            <div><span class="text-[var(--muted-foreground)]">Payment:</span> <strong>${p.payment}</strong></div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5 pt-1">
+          <div class="text-xs font-mono-data uppercase text-[var(--muted-foreground)]">Simulate Status Change (Admin / Lock)</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${Object.keys(statusMeta).map(sKey => `
+              <button data-status="${sKey}" class="plot-status-btn px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-all ${p.status === sKey ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] border-[var(--border)] hover:bg-[var(--secondary)]'}">
+                ${statusMeta[sKey].label}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.plot-status-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.status;
+          if (next === p.status) return;
+          const prev = statusMeta[p.status].label;
+          p.status = next;
+          if (next === 'available') { p.customer = '-'; p.payment = '-'; }
+          if (next === 'hold') { p.customer = 'Lock: Demo Associate'; p.payment = 'Locked (24h)'; }
+          if (next === 'booked') { p.customer = 'New Buyer (BK-2026)'; p.payment = 'Token Received'; }
+          if (next === 'sold') { p.payment = '100% Paid'; }
+          addAudit('Demo Admin', `${p.id}: ${prev} → ${statusMeta[next].label}`);
+          renderPlotMap();
+        });
+      });
+
+      document.getElementById('audit-log').innerHTML = auditLogs.map(l => `
+        <li class="flex items-start gap-2 pb-1.5 border-b border-[var(--card-border)] last:border-0">
+          <span class="font-mono-data text-[var(--muted-foreground)] shrink-0">${l.time}</span>
+          <span class="min-w-0"><strong class="text-[var(--foreground)]">${l.user}</strong> — ${l.text}</span>
+        </li>
+      `).join('');
+    }
+    renderPlotMap();
+
+    // =========================================================================
+    // 4. 12 CORE MODULES EXPLORER (Tab 2)
+    // =========================================================================
+    const modules = [
+      { id: 'M1', sec: 'Sec 3, 29', title: 'Project & Multi-Brand Inventory', items: ['Separate management per project & company (Investor Home’s, Arsh Realty, Arsh Infra)', 'Land area, plot sizes, rate/sq.yd, Google Map pin', 'Development status, brochure, images & legal approvals'] },
+      { id: 'M2', sec: 'Sec 4', title: 'Digital Plot Map & Lock Engine', items: ['Interactive visual layout with click-to-edit statuses', '🟢 Available · 🟡 Hold · 🔵 Booked · 🔴 Sold · ⚫ Cancelled', 'Real-time locking stops double-booking across mobile & web'] },
+      { id: 'M3', sec: 'Sec 5, 6, 25', title: 'Lead CRM & Auto-Assignment', items: ['10 lead sources (FB, IG, Google, Website, WA, Walk-in, etc.)', '10-stage pipeline with remarks & follow-up reminders', 'Round Robin, Location, Project & Performance auto-routing'] },
+      { id: 'M4', sec: 'Sec 7, 19', title: 'WhatsApp, Calling & Alerts', items: ['Official WhatsApp Business API automated templates', 'Click-to-call, call history, notes & optional recording', 'Push + WA/SMS alerts for leads, visits, dues & targets'] },
+      { id: 'M5', sec: 'Sec 8', title: 'Site Visit Management', items: ['Schedule visits with pickup location, date, time & associate', 'Statuses: Planned, Confirmed, Completed, Cancelled, Rescheduled', 'Post-visit feedback, plot interest & next follow-up capture'] },
+      { id: 'M6', sec: 'Sec 9', title: 'Online Booking Engine', items: ['Booking form capturing customer, plot, rate, payment mode & hierarchy', 'Auto-generates Booking ID & branded confirmation receipt', 'Atomically flips plot status to BOOKED'] },
+      { id: 'M7', sec: 'Sec 10', title: 'Payment & Collection Ledger', items: ['Tracks booking, installments, development & other charges', 'Live totals: Sale Value, Collection, Outstanding & Overdue', 'Automated payment reminders before & after due dates'] },
+      { id: 'M8', sec: 'Sec 11, 21', title: 'PDF Docs & Cloud File Vault', items: ['Branded PDFs: Booking/Payment Receipts, Allotment, Demand, Agreement', 'Customer & Commission Statements with logo & signature', 'Encrypted storage for Aadhaar, PAN, Registry & proofs'] },
+      { id: 'M9', sec: 'Sec 12, 12A, 14', title: 'Sales Hierarchy, MLM Tree & Incentives', items: ['10-level tree (L1 President → L10 SO) + unlimited sub-agent recruitment', '₹10,000 joining fee gates activation & unlocks referral link/QR', 'Monthly targets, leaderboards & Tour/Car/Cash/Bonus schemes'] },
+      { id: 'M10', sec: 'Sec 13', title: 'Automated Commission Engine', items: ['Configurable rules without code changes', 'Direct, Team, Level, Project, Plot, Flat & Campaign Bonus', 'Statement tracks Sale Value, %, Amount, Paid & Pending'] },
+      { id: 'M11', sec: 'Sec 15–17, 27', title: 'Dashboards & 16 Reports', items: ['Management charts, Project-wise KPI & Associate mobile dash', '16 reports: Daily Sales/Collection, Leads, Visits, Cancellations, Revenue', 'One-click Excel & PDF exports'] },
+      { id: 'M12', sec: 'Sec 20, 22, 23, 28', title: 'Security, Search & Audit Trail', items: ['OTP login, 2FA, RBAC permissions, daily backups & encryption', 'Global instant search (Name, Mobile, Plot, Booking ID, Receipt)', 'Timestamped audit trail for holds, price edits, cancellations & transfers'] }
+    ];
+
+    function renderModules(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = modules.filter(m =>
+        !q || m.title.toLowerCase().includes(q) || m.items.some(i => i.toLowerCase().includes(q)) || m.sec.toLowerCase().includes(q)
+      );
+      document.getElementById('modules-grid').innerHTML = filtered.map(m => `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 flex flex-col gap-2.5 hover:border-[var(--primary)] transition-colors">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono-data px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--foreground)] font-semibold">${m.id}</span>
+            <span class="text-xs font-mono-data text-[var(--muted-foreground)]">${m.sec}</span>
+          </div>
+          <h3 class="font-display text-lg font-bold leading-snug">${m.title}</h3>
+          <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] leading-relaxed">
+            ${m.items.map(item => `<li class="flex items-start gap-1.5"><span class="text-[var(--primary)] mt-0.5">▸</span><span>${item}</span></li>`).join('')}
+          </ul>
+        </div>
+      `).join('') || `<div class="col-span-full text-sm text-[var(--muted-foreground)] py-6 text-center">No modules match "${query}".</div>`;
+    }
+    renderModules();
+    document.getElementById('module-search').addEventListener('input', e => renderModules(e.target.value));
+
+    // =========================================================================
+    // 5. 10-LEVEL HIERARCHY & RBAC MATRIX (Tab 3)
+    // =========================================================================
+    const hierarchyLevels = [
+      { code: 'PRES', name: 'President', scope: 'Company-Wide Sales', comm: 'Top-Tier Leadership Share', kpi: 'Overall ROI & Brand Expansion' },
+      { code: 'VP', name: 'Vice President', scope: 'Zone / Brand Vertical', comm: 'Executive Override', kpi: 'Net Collection & Growth %' },
+      { code: 'GM', name: 'General Manager', scope: 'Multi-Project Sales', comm: 'GM Override + Schemes', kpi: 'Gross Sales Value & Revenue' },
+      { code: 'AGM', name: 'Asst. General Mgr', scope: 'Project Cluster', comm: 'Cluster Level Commission', kpi: 'Project Inventory Velocity' },
+      { code: 'BDM', name: 'Business Dev Mgr', scope: 'Partners & Channel Growth', comm: 'Channel Commission + Bonus', kpi: 'New Associates & Pipeline' },
+      { code: 'MGR', name: 'Manager', scope: 'Branch Operations', comm: 'Branch Pool + Direct Bonus', kpi: 'Conversion % & Pending Dues' },
+      { code: 'RM', name: 'Regional Manager', scope: 'Multi-Team Territory', comm: 'Regional Override + Incentives', kpi: 'Territory Sales & Collection' },
+      { code: 'SM', name: 'Sales Manager', scope: 'Team Lead Distribution', comm: 'Direct + Downline Override', kpi: 'Team Target vs Achievement' },
+      { code: 'SH', name: 'Sales Head', scope: 'Small Field Pod', comm: 'Direct + Pod Team Override', kpi: 'Pod Bookings & Follow-up SLA' },
+      { code: 'SO', name: 'Sales Officer', scope: 'Individual Leads & Visits', comm: 'Direct Sale Commission', kpi: 'Leads, Calls, Visits, Own Bookings' },
+    ];
+    let activeHier = 0;
+
+    function renderHierarchy() {
+      const arrowsG = document.getElementById('hierarchy-arrows');
+      const nodesG = document.getElementById('hierarchy-nodes');
+      arrowsG.innerHTML = '';
+      nodesG.innerHTML = '';
+
+      hierarchyLevels.forEach((lvl, i) => {
+        const x = 14 + i * 108;
+        const y = 34;
+        const active = i === activeHier;
+
+        if (i < hierarchyLevels.length - 1) {
+          const line = document.createElementNS(svgNS, 'path');
+          line.setAttribute('d', `M ${x + 88} ${y + 30} L ${x + 106} ${y + 30}`);
+          line.setAttribute('stroke', 'var(--primary)');
+          line.setAttribute('stroke-width', '2');
+          line.setAttribute('class', 'flow-line');
+          line.setAttribute('marker-end', 'url(#hierArrow)');
+          arrowsG.appendChild(line);
+        }
+
+        const g = document.createElementNS(svgNS, 'g');
+        g.style.cursor = 'pointer';
+        g.addEventListener('click', () => { activeHier = i; renderHierarchy(); });
+
+        const rect = document.createElementNS(svgNS, 'rect');
+        rect.setAttribute('x', x);
+        rect.setAttribute('y', y);
+        rect.setAttribute('width', 88);
+        rect.setAttribute('height', 60);
+        rect.setAttribute('rx', 10);
+        rect.setAttribute('fill', active ? 'var(--primary)' : 'var(--background)');
+        rect.setAttribute('stroke', active ? 'var(--primary)' : 'var(--border)');
+        rect.setAttribute('stroke-width', active ? '2.5' : '1.5');
+        g.appendChild(rect);
+
+        const rank = document.createElementNS(svgNS, 'text');
+        rank.setAttribute('x', x + 44);
+        rank.setAttribute('y', y + 20);
+        rank.setAttribute('text-anchor', 'middle');
+        rank.setAttribute('font-size', '12');
+        rank.setAttribute('font-family', 'ui-monospace, monospace');
+        rank.setAttribute('fill', active ? 'var(--primary-foreground)' : 'var(--muted-foreground)');
+        rank.textContent = `L${i + 1}`;
+        g.appendChild(rank);
+
+        const code = document.createElementNS(svgNS, 'text');
+        code.setAttribute('x', x + 44);
+        code.setAttribute('y', y + 43);
+        code.setAttribute('text-anchor', 'middle');
+        code.setAttribute('font-size', '14');
+        code.setAttribute('font-weight', '700');
+        code.setAttribute('fill', active ? 'var(--primary-foreground)' : 'var(--foreground)');
+        code.textContent = lvl.code;
+        g.appendChild(code);
+
+        nodesG.appendChild(g);
+      });
+
+      const cur = hierarchyLevels[activeHier];
+      document.getElementById('hierarchy-detail').innerHTML = `
+        <div>
+          <div class="text-xs font-mono-data uppercase text-[var(--primary)]">Level ${activeHier + 1} of 10</div>
+          <div class="font-display text-xl font-bold mt-0.5">${cur.code} — ${cur.name}</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Reports to: <strong>${activeHier > 0 ? hierarchyLevels[activeHier - 1].name : 'Management / Super Admin'}</strong></div>
+        </div>
+        <div>
+          <div class="text-xs font-mono-data uppercase text-[var(--muted-foreground)]">Operational Scope & Commission</div>
+          <div class="text-sm font-semibold mt-0.5">${cur.scope}</div>
+          <div class="text-xs text-[var(--success)] mt-1">${cur.comm}</div>
+        </div>
+        <div>
+          <div class="text-xs font-mono-data uppercase text-[var(--muted-foreground)]">Tracked Performance KPIs</div>
+          <div class="text-sm font-semibold mt-0.5">${cur.kpi}</div>
+        </div>
+      `;
+    }
+    renderHierarchy();
+
+    const rbacRows = [
+      ['Projects (Plots, Flats, Villas)', 'Full + Approve', 'View Live', 'Browse All', 'Upload / Edit', 'View Invested'],
+      ['Buy / Sell Property Actions', 'Full', 'Booking Req', 'View & Buy', '—', 'No Buy / Sell'],
+      ['Digital Plot Map (Edit Status)', 'Full', 'Lock / Req', 'View Live', 'Own Listings', 'Read Only'],
+      ['Lead CRM, Calls & Site Visits', 'Full', 'Own Leads', '—', '—', '—'],
+      ['1-Yr Plot Investment & Validity', 'Full', '—', '—', '—', 'Track Own'],
+      ['Payments, Receipts & Statements', 'Full', 'Own Comm.', 'Own Paid/Due', '—', 'Inv. Receipts'],
+      ['KYC / Project / Agreement Docs', 'Full', 'Upload', 'Download Own', 'Upload Legal', 'Agreements'],
+      ['Reports, RBAC & Audit Trail', 'Full', 'Own KPIs', '—', '—', '—']
+    ];
+
+    document.getElementById('rbac-body').innerHTML = rbacRows.map(r => `
+      <tr>
+        <td class="py-2.5 pr-4 font-medium">${r[0]}</td>
+        ${r.slice(1).map(val => {
+          const isNone = val === '—';
+          const isFull = val.startsWith('Full');
+          const isRestricted = val === 'No Buy / Sell';
+          return `<td class="py-2.5 px-2 text-center">
+            <span class="inline-block px-2 py-0.5 rounded text-xs font-mono-data ${
+              isNone ? 'text-[var(--muted-foreground)]' :
+              isRestricted ? 'bg-[var(--warning)]/15 text-[var(--warning)] font-semibold' :
+              isFull ? 'bg-[var(--primary)]/15 text-[var(--primary)] font-semibold' :
+              'bg-[var(--secondary)] text-[var(--foreground)]'
+            }">${val}</span>
+          </td>`;
+        }).join('')}
+      </tr>
+    `).join('');
+
+    // =========================================================================
+    // 6. THIRD-PARTY INTEGRATIONS & LIVE COSTING CALCULATOR (Tab 4)
+    // =========================================================================
+    const integrations = [
+      {
+        id: 'whatsapp', name: 'WhatsApp Business API', cat: 'Messaging', tier: 'Core', providers: 'Meta + Gupshup / AiSensy / Interakt',
+        unit: 'Meta: ~₹0.86 mktg, ₹0.115 utility/auth, 1k free svc/mo + BSP ₹0–₹2,799/mo',
+        oneTime: 0, costs: { launch: 3500, growth: 12000, enterprise: 32000 }, checked: true
+      },
+      {
+        id: 'sms', name: 'SMS Gateway + TRAI DLT', cat: 'Messaging', tier: 'Core', providers: 'Jio/Airtel DLT + MSG91 / Fast2SMS',
+        unit: 'DLT ₹5,900/yr (incl. GST); SMS ₹0.08–₹0.25 + 2.5p scrubbing',
+        oneTime: 5900, costs: { launch: 800, growth: 2500, enterprise: 7500 }, checked: true
+      },
+      {
+        id: 'calling', name: 'Cloud Calling / Telephony', cat: 'Voice', tier: 'Core', providers: 'Exotel / Knowlarity / Ozonetel',
+        unit: 'Exotel plans ₹9,999 (5 mo) to ₹49,499 (11 mo) + voice mins & number rental',
+        oneTime: 0, costs: { launch: 2800, growth: 8500, enterprise: 24000 }, checked: true
+      },
+      {
+        id: 'maps', name: 'Google Maps Platform', cat: 'Location', tier: 'Core', providers: 'Maps JS, Autocomplete, Geocoding',
+        unit: '10k free loads/mo per SKU; then $7/1k Maps, $2.83/1k Places, $5/1k Geocode',
+        oneTime: 0, costs: { launch: 0, growth: 1800, enterprise: 6500 }, checked: true
+      },
+      {
+        id: 'cloud', name: 'Cloud Hosting, DB & Storage', cat: 'Infra', tier: 'Core', providers: 'AWS Mumbai / DigitalOcean + S3',
+        unit: 'App server, managed SQL, encrypted KYC vault, SSL & daily backups',
+        oneTime: 0, costs: { launch: 4500, growth: 14000, enterprise: 38000 }, checked: true
+      },
+      {
+        id: 'fcm', name: 'Push Notifications & Play Store', cat: 'Mobile', tier: 'Core', providers: 'Firebase FCM + Google Play Console',
+        unit: 'FCM: ₹0 free tier; Google Play: $25 (~₹2,150) one-time fee',
+        oneTime: 2150, costs: { launch: 0, growth: 0, enterprise: 0 }, checked: true
+      },
+      {
+        id: 'payment', name: 'Payment Gateway', cat: 'Payments', tier: 'Growth', providers: 'Razorpay / Cashfree',
+        unit: '₹0 setup & AMC; 2% + 18% GST domestic std (up to 3% corp/intl/EMI)',
+        oneTime: 0, costs: { launch: 0, growth: 0, enterprise: 0 }, checked: true
+      },
+      {
+        id: 'email', name: 'Transactional Email (SMTP)', cat: 'Messaging', tier: 'Growth', providers: 'Amazon SES / Brevo / Resend',
+        unit: 'Receipts, demand letters, backups (~₹8.5 per 1,000 emails on SES)',
+        oneTime: 0, costs: { launch: 200, growth: 600, enterprise: 1800 }, checked: true
+      },
+      {
+        id: 'ads', name: 'Meta & Google Lead Ads API', cat: 'Marketing', tier: 'Growth', providers: 'FB/IG Lead Ads + Google Ads Webhooks',
+        unit: '₹0 official webhook API (ad spend separate; optional Zapier ₹0–₹2.5k/mo)',
+        oneTime: 0, costs: { launch: 0, growth: 1500, enterprise: 2500 }, checked: true
+      },
+      {
+        id: 'esign', name: 'Aadhaar e-Sign & e-Stamping', cat: 'Legal', tier: 'Enterprise', providers: 'Leegality / Digio',
+        unit: 'Leegality Basic: ₹0 license, ₹25/Aadhaar sign, ₹15 non-Aadhaar, ₹45/stamp + duty',
+        oneTime: 0, costs: { launch: 750, growth: 3000, enterprise: 10000 }, checked: true
+      },
+      {
+        id: 'accounting', name: 'Accounting Software Sync', cat: 'Finance', tier: 'Enterprise', providers: 'Zoho Books API / Tally Connector',
+        unit: 'Zoho Books w/ API: ₹749/mo (Standard) to ₹7,999/mo (Ultimate) billed annually',
+        oneTime: 0, costs: { launch: 749, growth: 1499, enterprise: 4999 }, checked: true
+      },
+      {
+        id: 'ios', name: 'Apple App Store (Agent iOS App)', cat: 'Mobile', tier: 'Core', providers: 'Apple Developer Program',
+        unit: '$99/yr (~₹8,500/yr ≈ ₹708/mo amortized) — required for Agent iOS app',
+        oneTime: 0, costs: { launch: 708, growth: 708, enterprise: 708 }, checked: true
+      }
+    ];
+
+    let activePreset = 'launch';
+    const catColors = {
+      Messaging: 'var(--chart-1)',
+      Infra: 'var(--chart-2)',
+      Voice: 'var(--chart-3)',
+      Legal: 'var(--chart-4)',
+      Finance: 'var(--chart-5)',
+      Location: 'var(--chart-6)',
+      Marketing: 'var(--primary)',
+      Mobile: 'var(--success)',
+      Payments: 'var(--warning)'
+    };
+
+    function renderIntegrations() {
+      const body = document.getElementById('integrations-body');
+      let monthlyTotal = 0;
+      let oneTimeTotal = 0;
+      let selectedCount = 0;
+      const catTotals = {};
+
+      body.innerHTML = '';
+      integrations.forEach(item => {
+        const mCost = item.costs[activePreset];
+        if (item.checked) {
+          monthlyTotal += mCost;
+          oneTimeTotal += item.oneTime;
+          selectedCount++;
+          catTotals[item.cat] = (catTotals[item.cat] || 0) + mCost;
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = item.checked ? '' : 'opacity-45';
+        const tierStyle =
+          item.tier === 'Core' ? 'bg-[var(--primary)]/15 text-[var(--primary)]' :
+          item.tier === 'Growth' ? 'bg-[var(--success)]/15 text-[var(--success)]' :
+          'bg-[var(--secondary)] text-[var(--muted-foreground)]';
+
+        tr.innerHTML = `
+          <td class="py-3 pr-2 align-top">
+            <input type="checkbox" ${item.checked ? 'checked' : ''} class="w-4 h-4 mt-0.5 accent-[var(--primary)] cursor-pointer" data-id="${item.id}" />
+          </td>
+          <td class="py-3 px-2 align-top">
+            <div class="font-semibold">${item.name}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${item.providers}</div>
+          </td>
+          <td class="py-3 px-2 align-top">
+            <span class="px-2 py-0.5 rounded text-xs font-mono-data ${tierStyle}">${item.tier}</span>
+          </td>
+          <td class="py-3 px-2 align-top text-xs text-[var(--muted-foreground)] max-w-xs">${item.unit}</td>
+          <td class="py-3 px-2 align-top text-right font-mono-data text-xs">${item.oneTime ? formatINR(item.oneTime) : '₹0'}</td>
+          <td class="py-3 pl-2 align-top text-right font-mono-data font-semibold">${mCost ? formatINR(mCost) : 'Free / %'}</td>
+        `;
+        tr.querySelector('input').addEventListener('change', (e) => {
+          item.checked = e.target.checked;
+          renderIntegrations();
+        });
+        body.appendChild(tr);
+      });
+
+      document.getElementById('cost-selected-count').textContent = `${selectedCount} / 12`;
+      document.getElementById('cost-monthly-total').textContent = formatINR(monthlyTotal);
+      document.getElementById('cost-annual-total').textContent = formatINR(monthlyTotal * 12);
+      document.getElementById('cost-onetime-total').textContent = formatINR(oneTimeTotal);
+
+      // Update animated bars
+      const sortedCats = Object.entries(catTotals).filter(([,v]) => v > 0).sort((a,b) => b[1] - a[1]);
+      const maxVal = sortedCats.length ? sortedCats[0][1] : 1;
+      document.getElementById('cost-bars').innerHTML = sortedCats.length
+        ? sortedCats.map(([cat, val]) => {
+            const pct = Math.round((val / maxVal) * 100);
+            const share = monthlyTotal ? Math.round((val / monthlyTotal) * 100) : 0;
+            return `
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="font-medium">${cat}</span>
+                  <span class="font-mono-data text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">${formatINR(val)}/mo</strong> (${share}%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-[var(--secondary)] overflow-hidden">
+                  <div class="h-full rounded-full bar-fill" style="width:${pct}%; background:${catColors[cat] || 'var(--primary)'}"></div>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<div class="text-xs text-[var(--muted-foreground)]">Select paid integrations to visualize monthly share.</div>`;
+    }
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activePreset = btn.dataset.preset;
+        document.querySelectorAll('.preset-btn').forEach(b => {
+          const on = b.dataset.preset === activePreset;
+          b.className = on
+            ? 'preset-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] transition-all bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'preset-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] transition-all bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)]';
+        });
+        renderIntegrations();
+      });
+    });
+    document.getElementById('select-core-btn').addEventListener('click', () => {
+      integrations.forEach(i => i.checked = i.tier === 'Core');
+      renderIntegrations();
+    });
+    document.getElementById('select-all-btn').addEventListener('click', () => {
+      integrations.forEach(i => i.checked = true);
+      renderIntegrations();
+    });
+    renderIntegrations();
+
+    // =========================================================================
+    // 7. ROADMAP & 20-POINT VENDOR CHECKLIST (Tab 5)
+    // =========================================================================
+    const phases = [
+      { n: 'Phase 1', name: 'Requirement + UI/UX Prototypes', start: 0, dur: 2, color: 'var(--chart-1)' },
+      { n: 'Phase 2', name: 'CRM + Lead Management & Auto-Assign', start: 2, dur: 3, color: 'var(--chart-2)' },
+      { n: 'Phase 3', name: 'Project + Inventory + Digital Plot Map', start: 4, dur: 3, color: 'var(--chart-3)' },
+      { n: 'Phase 4', name: 'Booking + Payment + PDF Engine', start: 6, dur: 3, color: 'var(--chart-4)' },
+      { n: 'Phase 5', name: 'Hierarchy, ₹10k MLM Tree, Franchise Plans & Dual Comm.', start: 8, dur: 3, color: 'var(--chart-5)' },
+      { n: 'Phase 6', name: 'Agent Mobile App (Android + iOS)', start: 10, dur: 4, color: 'var(--chart-6)' },
+      { n: 'Phase 7', name: 'WhatsApp / SMS / Calling / Maps APIs', start: 13, dur: 3, color: 'var(--primary)' },
+      { n: 'Phase 8', name: 'QA Testing + Security & Lock Audit', start: 16, dur: 2, color: 'var(--warning)' },
+      { n: 'Phase 9', name: 'Final Deployment + Staff Training', start: 18, dur: 2, color: 'var(--success)' }
+    ];
+    const totalWeeks = 20;
+
+    document.getElementById('roadmap-bars').innerHTML = phases.map(ph => {
+      const leftPct = (ph.start / totalWeeks) * 100;
+      const widthPct = (ph.dur / totalWeeks) * 100;
+      return `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center text-xs">
+          <div class="sm:col-span-4 truncate">
+            <span class="font-mono-data font-bold text-[var(--primary)] mr-1.5">${ph.n}</span>
+            <span class="font-medium">${ph.name}</span>
+          </div>
+          <div class="sm:col-span-6 h-5 rounded-md bg-[var(--secondary)] relative overflow-hidden">
+            <div class="h-full rounded-md absolute top-0 flex items-center justify-center font-mono-data text-[var(--primary-foreground)] font-semibold bar-fill" style="left:${leftPct}%; width:${widthPct}%; background:${ph.color}; opacity:0.92;">
+              W${ph.start + 1}–${ph.start + ph.dur}
+            </div>
+          </div>
+          <div class="sm:col-span-2 text-right font-mono-data text-[var(--muted-foreground)]">${ph.dur} wks</div>
+        </div>
+      `;
+    }).join('');
+
+    const vendorItems = [
+      'Company Profile', 'Real Estate Projects Exp.', 'Live Product Demo', 'Proposed Tech Stack',
+      'Complete Feature List', 'Development Cost', 'Delivery Timeline', 'AMC Cost',
+      'Hosting Cost', 'API Cost', 'Mobile App Cost', 'Source Code Ownership',
+      'Data Ownership', 'Security Policy', 'Backup Policy', 'Payment Milestones',
+      'Warranty Period', 'Support SLA', 'Customization Cost', 'Client References'
+    ];
+    const checkedVendor = new Set();
+
+    function renderVendorChecklist() {
+      const wrap = document.getElementById('vendor-checklist');
+      wrap.innerHTML = vendorItems.map((label, idx) => {
+        const on = checkedVendor.has(idx);
+        return `
+          <label class="flex items-center gap-2.5 p-2.5 rounded-lg border cursor-pointer transition-all text-xs ${on ? 'border-[var(--primary)] bg-[var(--primary)]/10' : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]'}">
+            <input type="checkbox" ${on ? 'checked' : ''} data-idx="${idx}" class="w-4 h-4 accent-[var(--primary)] shrink-0" />
+            <span class="font-mono-data text-[var(--muted-foreground)]">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="font-medium truncate">${label}</span>
+          </label>
+        `;
+      }).join('');
+
+      wrap.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('change', e => {
+          const i = Number(e.target.dataset.idx);
+          if (e.target.checked) checkedVendor.add(i); else checkedVendor.delete(i);
+          renderVendorChecklist();
+        });
+      });
+
+      const pct = Math.round((checkedVendor.size / vendorItems.length) * 100);
+      document.getElementById('vendor-progress-text').textContent = `${checkedVendor.size} / 20 verified`;
+      document.getElementById('vendor-progress-bar').style.width = `${pct}%`;
+    }
+    renderVendorChecklist();
+  </script>
+</body>
+</html>
