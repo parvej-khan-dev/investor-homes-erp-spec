@@ -59,11 +59,13 @@
 
 | Role | Entry Path | Starting Status | Activation Gate | Platform in Phase 1 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Admin** | Seeded Super Admin creates additional Admins | `ACTIVE` | Immediate (+ 2FA recommended) | Web Admin Panel |
-| **Builder** | Self-signup + KYC docs upload | `PENDING_APPROVAL` | **Admin approves Builder account** → auto-live uploads unlocked | Web Builder Portal |
-| **Agent** | Self-signup **with Referral Code/Link** (or Admin root) + KYC + **₹10,000 fee proof upload** | `PENDING_FEE` → `PENDING_VERIFICATION` | **Admin verifies UPI/NEFT/Cash proof** → flips `ACTIVE` + unlocks Referral Link/QR | Web Dashboard + **Android/iOS App** |
-| **Customer** | Self-signup via Mobile OTP | `ACTIVE` | OTP verified | Web Catalog (Browse + View Own Purchases) |
-| **Franchise** | **Admin-created only** (no public buy/sell access) | `ACTIVE` | Admin assigns profile *(full dynamic plans UI in Phase 2; RBAC shell ready)* | Web Portal (Read-only Shell) |
+| **Customer** *(only direct-active public role)* | Self-signup via Mobile OTP | **`ACTIVE`** | OTP verified (direct immediate access) | Web Catalog (Browse + View Own Purchases) |
+| **Agent / Salesman** | Self-signup **with Referral Code/Link** (or Admin root) + KYC + **₹10,000 fee proof upload** | `PENDING_FEE` → **`PENDING_APPROVAL`** | **Admin approves KYC + UPI/NEFT/Cash proof** → flips `ACTIVE` + unlocks Referral Link/QR | Web Dashboard + **Android/iOS App** |
+| **Builder** | Self-signup + KYC docs upload | **`PENDING_APPROVAL`** | **Admin approves Builder account** → auto-live uploads unlocked | Web Builder Portal |
+| **Franchise** | Signup / Admin onboarding (no buy/sell access) | **`PENDING_APPROVAL`** | **Admin approves Franchise account** before portal activation *(full dynamic plans UI in Phase 2)* | Web Portal (Read-only Shell) |
+| **Admin** | Internal seeded Super Admin creates additional Admins *(not public signup)* | `ACTIVE` | Seeded / Super Admin issued (+ 2FA) | Web Admin Panel |
+
+> **Strict Rule:** Among external/user signups, **only `CUSTOMER`** starts directly as `ACTIVE`. **`AGENT` (Salesman)**, **`BUILDER`**, and **`FRANCHISE`** ALL start pending and require explicit **Admin approval** before becoming `ACTIVE`.
 
 ### 3.3 Agent ₹10,000 Joining Fee — Manual Verification Workflow
 1. Recruit opens Sponsor’s referral link (`?ref=IH-XXXXXX`) or enters referral code during signup.

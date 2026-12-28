@@ -192,13 +192,16 @@
             <th class="p-2.5">Role</th><th class="p-2.5">Registration Path</th><th class="p-2.5">Initial Status</th><th class="p-2.5">Activation Gate</th><th class="p-2.5">P1 Platform</th>
           </tr></thead>
           <tbody class="divide-y" style="border-color: var(--border-soft);">
-            <tr><td class="p-2.5 font-bold">Admin</td><td class="p-2.5">Seeded / invited by Super Admin</td><td class="p-2.5 font-mono-spec">ACTIVE</td><td class="p-2.5">Immediate (+ 2FA)</td><td class="p-2.5">Web Panel</td></tr>
-            <tr><td class="p-2.5 font-bold">Builder</td><td class="p-2.5">Self-signup + RERA/GST/PAN KYC</td><td class="p-2.5 font-mono-spec">PENDING_APPROVAL</td><td class="p-2.5">Admin approves account</td><td class="p-2.5">Web Portal</td></tr>
-            <tr><td class="p-2.5 font-bold">Agent</td><td class="p-2.5">Referral Link + KYC + <strong>₹10k proof</strong></td><td class="p-2.5 font-mono-spec">PENDING_VERIFICATION</td><td class="p-2.5"><strong>Admin approves proof</strong></td><td class="p-2.5">Web + iOS/And</td></tr>
-            <tr><td class="p-2.5 font-bold">Customer</td><td class="p-2.5">Self-signup via Mobile OTP</td><td class="p-2.5 font-mono-spec">ACTIVE</td><td class="p-2.5">OTP Verified</td><td class="p-2.5">Web Catalog</td></tr>
-            <tr><td class="p-2.5 font-bold">Franchise</td><td class="p-2.5">Admin-created only (no buy/sell)</td><td class="p-2.5 font-mono-spec">ACTIVE</td><td class="p-2.5">HTTP 403 buy/sell lock</td><td class="p-2.5">Web Shell</td></tr>
+            <tr><td class="p-2.5 font-bold">Customer <span class="font-mono-spec text-xs" style="color: var(--success);">★ Direct</span></td><td class="p-2.5">Self-signup via Mobile OTP</td><td class="p-2.5 font-mono-spec font-semibold" style="color: var(--success);">ACTIVE</td><td class="p-2.5">OTP Verified (only direct-active role)</td><td class="p-2.5">Web Catalog</td></tr>
+            <tr><td class="p-2.5 font-bold">Agent / Salesman</td><td class="p-2.5">Referral Link + KYC + <strong>₹10k proof</strong></td><td class="p-2.5 font-mono-spec" style="color: var(--warning);">PENDING_APPROVAL</td><td class="p-2.5"><strong>Admin approves KYC + proof</strong></td><td class="p-2.5">Web + iOS/And</td></tr>
+            <tr><td class="p-2.5 font-bold">Builder</td><td class="p-2.5">Self-signup + RERA/GST/PAN KYC</td><td class="p-2.5 font-mono-spec" style="color: var(--warning);">PENDING_APPROVAL</td><td class="p-2.5"><strong>Admin approves account</strong></td><td class="p-2.5">Web Portal</td></tr>
+            <tr><td class="p-2.5 font-bold">Franchise</td><td class="p-2.5">Onboarding / Admin-added (no buy/sell)</td><td class="p-2.5 font-mono-spec" style="color: var(--warning);">PENDING_APPROVAL</td><td class="p-2.5"><strong>Admin approves account</strong> + HTTP 403 lock</td><td class="p-2.5">Web Shell</td></tr>
+            <tr><td class="p-2.5 font-bold">Admin <span class="text-xs" style="color: var(--ink-faint);">(Internal)</span></td><td class="p-2.5">Seeded / invited by Super Admin</td><td class="p-2.5 font-mono-spec">ACTIVE</td><td class="p-2.5">Internal only (+ 2FA)</td><td class="p-2.5">Web Panel</td></tr>
           </tbody>
         </table>
+      </div>
+      <div class="p-3 rounded-xl border text-xs" style="background: var(--warning-soft); border-color: var(--warning);">
+        <strong>Approval Policy:</strong> Only <strong>Customer</strong> accounts activate directly as <code>ACTIVE</code>. <strong>Franchise</strong>, <strong>Agent / Salesman</strong>, and <strong>Builder</strong> accounts all start in <code>PENDING_APPROVAL</code> and require explicit Admin approval before full portal access.
       </div>
       <div class="p-4 rounded-xl border text-xs leading-relaxed" style="background: var(--primary-soft); border-color: var(--primary);">
         <strong>Atomic Activation on Admin Fee Approval:</strong> Flips Agent to <code>ACTIVE</code> → locks <code>sponsor_id</code> → computes <code>tree_path</code> → unlocks unique <code>referral_code</code> &amp; QR → generates GST receipt (<strong>Base ₹8,474.58 + 18% GST ₹1,525.42 = ₹10,000.00</strong>) → posts <strong>L1–L6 Joining Bonus</strong>.

@@ -252,6 +252,7 @@
           { name: 'Flexible Auth & 2FA', desc: 'Admin/Builder/Franchise: Email or Mobile + strong password + optional TOTP/OTP 2FA. Agent & Customer: Mobile OTP login issuing JWT + refresh tokens.' },
           { name: 'Dynamic Per-User RBAC', desc: '5 role templates plus granular module flags (view, create, edit, delete, approve, export). Admin overrides apply instantly on the next request.' },
           { name: 'Franchise Hard Guardrail (HTTP 403)', desc: 'Policy middleware blocks all /leads, /bookings/create, and /inventory/sell routes for role=FRANCHISE.' },
+          { name: 'Strict Initial Approval Policy', desc: 'ONLY CUSTOMER starts directly as ACTIVE (via OTP). AGENT/Salesman, BUILDER, and FRANCHISE all start as PENDING_APPROVAL and require explicit Admin approval before activation.' },
           { name: 'Session & Login Security', desc: 'OTP rate limiting, device binding option, remote logout, failed-attempt lockouts, and IP/device login history.' }
         ],
         fields: [
@@ -261,7 +262,7 @@
           ['mobile / email', 'VARCHAR', 'Yes', 'Normalized E.164 mobile; email required for Admin/Builder'],
           ['kyc_status', 'ENUM', 'Yes', 'PENDING | SUBMITTED | VERIFIED | REJECTED'],
           ['is_2fa_enabled', 'BOOLEAN', 'Yes', 'Default true for Admin; optional for others'],
-          ['account_status', 'ENUM', 'Yes', 'PENDING_FEE | ACTIVE | SUSPENDED']
+          ['account_status', 'ENUM', 'Yes', 'PENDING_APPROVAL | PENDING_FEE | ACTIVE | SUSPENDED (only CUSTOMER defaults ACTIVE)']
         ],
         automations: [
           'New user activated → Welcome WhatsApp + SMS login link',

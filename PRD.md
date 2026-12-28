@@ -29,7 +29,9 @@ Builder Portal (Supply)
 | **Agent** | Mobile App (**Android + iOS**) + Dashboard | Leads, calls, WhatsApp, site visits, live plot map & holds, booking requests, ₹10k referral invites, L1–L10 downline tree & commissions | `PENDING_FEE` agents locked until ₹10k paid |
 | **Customer** | Web Portal (Mobile-Responsive) | Browse live verified projects, instant cost sheet, online buy/token, payment schedule, receipts & KYC vault | Scoped strictly to own bookings/docs |
 | **Builder** | Builder Web Portal | Upload & manage **Plots, Flats, and Villas**, rate cards, images, brochures, RERA/legal docs | Listings stay `PENDING_REVIEW` until Admin approves |
-| **Franchises** | Investor Web Portal | View assigned DB plan, invested plots (`FRANCHISE_LOCKED`), maturity countdown, agreements, alerts & payouts | **No buy / no sell / no leads** (`HTTP 403`) |
+| **Franchises** | Investor Web Portal | View assigned DB plan, invested plots (`FRANCHISE_LOCKED`), maturity countdown, agreements, alerts & payouts | Starts **`PENDING_APPROVAL`** (Admin approval req.) · **No buy/sell** (`HTTP 403`) |
+
+> **Initial Account Status Rule:** Only **`CUSTOMER`** starts directly as **`ACTIVE`** upon OTP verification. **`FRANCHISE`**, **`AGENT` (Salesman)**, and **`BUILDER`** all start pending and require explicit **Admin approval** before activation.
 
 ---
 
